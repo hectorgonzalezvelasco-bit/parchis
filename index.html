@@ -315,7 +315,7 @@ function trackXY(i){const n=i+1;
  if(n===51)return[0,9];if(n<=59)return[n-52,10];if(n<=67)return[8,n-49];return[9,18]}
 const pasXY=(c,j)=>c==='Y'?[9,17-j]:c==='B'?[17-j,9]:c==='R'?[9,1+j]:[1+j,9];
 const ROT={Y:(x,y)=>[x,y],B:(x,y)=>[y,-x],R:(x,y)=>[-x,-y],G:(x,y)=>[-y,x]};
-const W=1.55,BS=16+3*W;
+const W=1.8,BS=16+3*W;
 const M=e=>e<=8?e:e<=11?8+(e-8)*W:8+3*W+(e-11);
 const cell=(x,y)=>[M(x),M(y),M(x+1)-M(x),M(y+1)-M(y)];
 const pt=(x,y)=>M(x).toFixed(3)+','+M(y).toFixed(3);
@@ -366,7 +366,7 @@ function xyOf(p,groups){
  const [gx,gy]=p.pos<=LAST_TRACK?trackXY(sqOf(c,p.pos)):pasXY(c,p.pos-64),[x,y,w,hh]=cell(gx,gy);
  const g=groups[keyP(p)];let ox=0,oy=0;
  // dos fichas en una casilla: una al lado de la otra, cruzando el camino (como una barrera)
- if(g.length===2){const d=g.indexOf(p)?.4:-.4;if(gx>=8&&gx<=10)ox=d;else oy=d}
+ if(g.length===2){const d=g.indexOf(p)?.44:-.44;if(gx>=8&&gx<=10)ox=d;else oy=d}
  return[x+w/2+ox,y+hh/2+oy];
 }
 function layout(){
