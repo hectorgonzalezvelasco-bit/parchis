@@ -75,17 +75,22 @@ h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;margin:0;line-height:1.05}
 .pn small{display:block;font-weight:700;font-size:13px;opacity:.75}
 .dots{display:flex;gap:4px}.dots i{width:12px;height:12px;border-radius:50%;border:2px solid var(--c)}.dots i.f{background:var(--c)}
 .dicezone{display:flex;align-items:center;gap:16px;padding:14px;border-radius:20px;background:rgba(0,0,0,.25);border:3px solid var(--tc,transparent)}
-.dicebox{width:110px;height:110px;flex:none;display:grid;place-items:center;perspective:700px;cursor:pointer}
+.bstage{position:relative;width:100%;height:100%}
+.dicebox{position:absolute;left:50%;top:50%;width:var(--box,96px);height:var(--box,96px);transform:translate(-50%,-50%);display:grid;place-items:center;perspective:700px;cursor:pointer;z-index:3;transition:left .7s cubic-bezier(.55,0,.3,1),top .7s cubic-bezier(.55,0,.3,1)}
+.dicebox::before{content:"";position:absolute;inset:-6%;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--tc,#fff) 45%,transparent) 0%,transparent 70%);animation:glow 1.6s ease-in-out infinite}
+@keyframes glow{0%,100%{opacity:.5;transform:scale(.92)}50%{opacity:1;transform:scale(1.06)}}
+.tosser{display:grid;place-items:center}
 .tilt{transition:transform .75s}
-.cube{--d:78px;width:var(--d);height:var(--d);position:relative;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.15,.75,.25,1);will-change:transform}
-.face{position:absolute;inset:0;border-radius:16px;background:linear-gradient(145deg,#fff,#ece6dc);display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:11px;box-shadow:inset 0 0 0 2px rgba(0,0,0,.06),inset 0 -4px 8px rgba(0,0,0,.08);backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.face span{width:15px;height:15px;border-radius:50%;place-self:center;background:radial-gradient(circle at 35% 30%,#555,#111)}
+.cube{width:var(--d,70px);height:var(--d,70px);position:relative;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.15,.75,.25,1);will-change:transform}
+.face{position:absolute;inset:0;border-radius:20%;background:linear-gradient(145deg,#fff,#ece6dc);display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:13%;box-shadow:inset 0 0 0 2px rgba(0,0,0,.06),inset 0 -4px 8px rgba(0,0,0,.08);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face span{width:68%;height:68%;border-radius:50%;place-self:center;background:radial-gradient(circle at 35% 30%,#555,#111)}
 .face span.n{visibility:hidden}
-.f1{transform:translateZ(39px)}.f2{transform:rotateY(90deg) translateZ(39px)}.f3{transform:rotateX(90deg) translateZ(39px)}
-.f4{transform:rotateX(-90deg) translateZ(39px)}.f5{transform:rotateY(-90deg) translateZ(39px)}.f6{transform:rotateY(180deg) translateZ(39px)}
+.cube{--h:calc(var(--d,70px) / 2)}.f1{transform:translateZ(var(--h))}.f2{transform:rotateY(90deg) translateZ(var(--h))}.f3{transform:rotateX(90deg) translateZ(var(--h))}
+.f4{transform:rotateX(-90deg) translateZ(var(--h))}.f5{transform:rotateY(-90deg) translateZ(var(--h))}.f6{transform:rotateY(180deg) translateZ(var(--h))}
 .f1 span{background:radial-gradient(circle at 35% 30%,#f55,#a00)}
 .toss{animation:toss .75s ease-out}
-@keyframes toss{0%{transform:translateY(0) scale(1)}28%{transform:translateY(-46px) scale(1.18)}58%{transform:translateY(0) scale(.96)}74%{transform:translateY(-12px) scale(1.03)}100%{transform:translateY(0) scale(1)}}
+.hav{transition:opacity .3s}.hring{opacity:0;transition:opacity .3s}.hring.on{opacity:1;animation:halo 1.2s ease-in-out infinite}
+@keyframes toss{0%{transform:translateY(0) scale(1)}28%{transform:translateY(-30%) scale(1.22)}58%{transform:translateY(0) scale(.96)}74%{transform:translateY(-8%) scale(1.03)}100%{transform:translateY(0) scale(1)}}
 .turninfo{flex:1;display:flex;flex-direction:column;gap:10px}
 #msg{font-weight:800;font-size:16px;min-height:46px;line-height:1.3}
 #rollBtn{width:100%;background:var(--tc,#888)}
@@ -109,7 +114,7 @@ h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;margin:0;line-height:1.05}
  .side{width:min(100%,760px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
  #plist{display:grid;grid-template-columns:1fr 1fr;gap:6px}
  .pl{padding:6px}.pav{width:38px;height:38px;font-size:22px}.pn{font-size:15px}.dots i{width:9px;height:9px}
- .dicezone{grid-row:span 2}.dicebox{width:90px;height:90px}.cube{--d:66px}.f1{transform:translateZ(33px)}.f2{transform:rotateY(90deg) translateZ(33px)}.f3{transform:rotateX(90deg) translateZ(33px)}.f4{transform:rotateX(-90deg) translateZ(33px)}.f5{transform:rotateY(-90deg) translateZ(33px)}.f6{transform:rotateY(180deg) translateZ(33px)}.face span{width:12px;height:12px}.face{padding:9px}
+ .dicezone{grid-row:span 2}
  .tools{grid-column:1/-1;grid-template-columns:repeat(4,1fr)}
 }
 @media (orientation:portrait) and (max-width:600px){.side{grid-template-columns:1fr}#plist{grid-template-columns:1fr 1fr}.tools{grid-template-columns:1fr 1fr}}
@@ -155,11 +160,10 @@ h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;margin:0;line-height:1.05}
 </section>
 
 <section id="game" class="screen">
- <div class="boardwrap"><svg id="board" viewBox="-0.15 -0.15 19.3 19.3"></svg><div id="toast"></div></div>
+ <div class="boardwrap"><div class="bstage"><svg id="board" viewBox="-0.15 -0.15 19.3 19.3"></svg><div class="dicebox" id="dicebox" role="button" aria-label="Tirar el dado"><div class="tosser" id="tosser"><div class="tilt" id="tilt"><div class="cube" id="cube"></div></div></div></div></div><div id="toast"></div></div>
  <aside class="side">
   <div id="plist"></div>
   <div class="dicezone" id="dz">
-   <div class="dicebox" id="dicebox" role="button" aria-label="Tirar el dado"><div class="tilt" id="tilt"><div class="cube" id="cube"></div></div></div>
    <div class="turninfo"><div id="msg"></div><button id="rollBtn" class="big" disabled>Tirar</button></div>
   </div>
   <div class="tools"><button id="tRules">Reglas</button><button id="tSound">Sonido: sí</button><button id="tFull">Pantalla completa</button><button id="tMenu">Menú</button></div>
@@ -331,10 +335,10 @@ function buildBoard(){
   const x=M(COL[c].home[0]),y=M(COL[c].home[1]),pl=playerOf(c),cx=x+4,cy=y+4;
   h+=`<rect x="${x}" y="${y}" width="8" height="8" fill="${pl?COL[c].hex:'#cbbfae'}"/>`;
   h+=`<rect x="${x+.35}" y="${y+.35}" width="7.3" height="7.3" rx=".5" fill="none" stroke="rgba(255,255,255,.55)" stroke-width=".08"/>`;
-  h+=`<circle cx="${cx}" cy="${cy}" r="3.05" fill="#fffaf0" stroke="rgba(0,0,0,.18)" stroke-width=".08"/>`;
+  h+=`<circle cx="${cx}" cy="${cy}" r="3.05" fill="#fffaf0" stroke="rgba(0,0,0,.18)" stroke-width=".08"/><circle class="hring" data-c="${c}" cx="${cx}" cy="${cy}" r="2.82" fill="none" stroke="${COL[c].hex}" stroke-width=".2"/>`;
   for(const [dx,dy] of [[-1.3,-1.3],[1.3,-1.3],[-1.3,1.3],[1.3,1.3]])h+=`<circle cx="${cx+dx}" cy="${cy+dy}" r=".48" fill="rgba(0,0,0,.07)"/>`;
   if(pl){
-   h+=`<text x="${cx}" y="${cy+.5}" font-size="1.3" text-anchor="middle" font-family="Apple Color Emoji,Segoe UI Emoji,sans-serif">${esc(pl.av)}</text>`;
+   h+=`<text class="hav" data-c="${c}" x="${cx}" y="${cy+.5}" font-size="1.3" text-anchor="middle" font-family="Apple Color Emoji,Segoe UI Emoji,sans-serif">${esc(pl.av)}</text>`;
    const ty=y<1?y+.85:y+7.55;
    h+=`<text x="${cx}" y="${ty}" font-size=".62" text-anchor="middle" fill="#fff" font-weight="900" font-family="Nunito,sans-serif" style="paint-order:stroke" stroke="rgba(0,0,0,.25)" stroke-width=".08">${esc(pl.name)}</text>`;
   }
@@ -387,7 +391,7 @@ async function throwDice(v){
  if(G.spin===2){cb.style.transition='none';cb.style.transform=cb.style.transform.replace(/-?\d+(\.\d+)?deg/g,m=>((parseFloat(m)%360))+'deg');void cb.offsetWidth;cb.style.transition=''}
  cb.style.transform=`rotateX(${360*G.spin+fx}deg) rotateY(${360*(G.spin+1)+fy}deg)`;
  $('#tilt').style.transform=`rotate(${Math.round(Math.random()*30-15)}deg)`;
- const b=$('#dicebox');b.classList.remove('toss');void b.offsetWidth;b.classList.add('toss');
+ const b=$('#tosser');b.classList.remove('toss');void b.offsetWidth;b.classList.add('toss');
  await wait(760);SND.land();
 }
 
@@ -397,7 +401,18 @@ function updatePanel(){
  $('#plist').innerHTML=G.players.map((p,i)=>{const done=pieces.filter(o=>o.color===p.color&&o.pos===META).length;
   return `<div class="pl ${i===G.turn&&!G.over?'turn':''}" style="--c:${COL[p.color].hex}"><span class="pav">${esc(p.av)}</span><span class="pn">${esc(p.name)}<small>${p.type==='human'?'Persona':p.type==='easy'?'Bot fácil':'Bot listo'} · ${COL[p.color].name}</small></span><span class="dots">${[0,1,2,3].map(k=>`<i class="${k<done?'f':''}"></i>`).join('')}</span></div>`}).join('');
  document.documentElement.style.setProperty('--tc',COL[P.color].hex);
+ document.querySelectorAll('.hav').forEach(t=>t.style.opacity=t.dataset.c===P.color&&!G.over?0:1);
+ document.querySelectorAll('.hring').forEach(t=>t.classList.toggle('on',t.dataset.c===P.color&&!G.over));
+ placeDice();
 }
+function placeDice(){
+ const P=G.players[G.turn],sv=$('#board'),w=sv.clientWidth;if(!P||!w)return;
+ const k=w/(BS+.3),db=$('#dicebox');
+ db.style.left=((M(COL[P.color].home[0])+4+.15)*k)+'px';
+ db.style.top=((M(COL[P.color].home[1])+4+.15)*k)+'px';
+ db.style.setProperty('--box',(2.7*k)+'px');db.style.setProperty('--d',(1.85*k)+'px');
+}
+const diceRO=new ResizeObserver(()=>placeDice());diceRO.observe($('#board'));
 const setMsg=t=>{$('#msg').textContent=t};
 let toastT=0;
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),1700)}
@@ -530,7 +545,7 @@ const TUT=[
  {p:`${mini('R')}<span style="font:800 40px Nunito,sans-serif;color:#5a3a22">→</span>${mini('Y')}`,t:'Comer fichas',b:'<p>Si terminas tu jugada en una casilla donde hay una ficha rival, te la comes: vuelve a su casa y tú <b>cuentas 20</b> con cualquiera de tus fichas.</p><p>En los <b>seguros</b> (casillas con círculo) y en las salidas no se come: allí pueden convivir dos fichas de distinto color.</p>'},
  {p:mini('B',2),t:'Barreras',b:'<p>Dos fichas del mismo color en una casilla forman una <b>barrera</b>: ninguna ficha puede pasar, ni siquiera las tuyas.</p><p>Si sacas un 6 y tienes una barrera, estás obligado a abrirla. En una casilla nunca puede haber más de dos fichas.</p>'},
  {p:`<svg width="120" height="120" viewBox="8 8 ${3*W} ${3*W}"><polygon points="${TRI.Y}" fill="${COL.Y.hex}"/><polygon points="${TRI.B}" fill="${COL.B.hex}"/><polygon points="${TRI.R}" fill="${COL.R.hex}"/><polygon points="${TRI.G}" fill="${COL.G.hex}"/></svg>`,t:'El pasillo y la meta',b:'<p>Tras dar la vuelta al tablero, cada ficha entra en su pasillo de color. Para llegar a la meta hay que sacar el número <b>exacto</b>.</p><p>Cada ficha que entra en la meta te hace <b>contar 10</b> con otra ficha. Si ninguna ficha puede mover los 20 o los 10, se pierden.</p>'},
- {p:die(4),t:'Cómo se juega aquí',b:'<ul><li>Toca el dado (o «Tirar») cuando sea tu turno.</li><li>Las fichas que pueden moverse brillan: toca la que quieras.</li><li>Si solo hay un movimiento posible, se hace solo.</li><li>Los bots juegan solos. Puedes silenciar el sonido o volver al menú cuando quieras.</li></ul>'}
+ {p:die(4),t:'Cómo se juega aquí',b:'<ul><li>El dado aparece en la casa del jugador al que le toca tirar y va pasando de casa en casa.</li><li>Toca el dado (o «Tirar») cuando sea tu turno.</li><li>Las fichas que pueden moverse brillan: toca la que quieras.</li><li>Si solo hay un movimiento posible, se hace solo.</li><li>Los bots juegan solos. Puedes silenciar el sonido o volver al menú cuando quieras.</li></ul>'}
 ];
 let tp=0;
 function showTut(i){tp=Math.max(0,Math.min(TUT.length-1,i));const T=TUT[tp];$('#tutpic').innerHTML=T.p;$('#tutT').textContent=T.t;$('#tutB').innerHTML=T.b;
