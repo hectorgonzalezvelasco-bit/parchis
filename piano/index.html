@@ -94,7 +94,7 @@ h1,h2,p{margin:0}h1,h2{line-height:1.05;font-weight:800}
 .good{background:var(--ok)!important;color:#fff!important}.bad{background:#b9b3a8!important}
 .fg{width:min(34px,90%);aspect-ratio:1;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;font-size:clamp(14px,2vw,22px);margin-bottom:5px}
 .dib{width:min(30px,86%);margin-top:4px;flex:none}
-.pos{background:#ffe9a8!important}.bk.good{background:#0a5230!important}.bk.pos{background:#7a6a3a!important}
+.pos{background:#ffe9a8!important}.oida{box-shadow:inset 0 0 0 5px #ffc933,0 0 0 3px #ffc933!important;z-index:3}.bk.good{background:#0a5230!important}.bk.pos{background:#7a6a3a!important}
 </style>
 <section id="play" class="scr" hidden>
  <div class="bar"><button class="ic" id="bBack" aria-label="Salir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4 7 12l8 8"/></svg></button><h2 id="pt"></h2>
@@ -136,7 +136,8 @@ input[type=range]{width:min(220px,45%);accent-color:var(--red);height:44px}
  <div><h3>Para que escuche bien</h3><ul><li>Apoya el iPad en el atril, cerca del altavoz del piano, con el volumen del piano a la mitad o más.</li><li>Haced una vez el ajuste inicial: la app guarda cómo suena cada tecla y lo usa en todas las clases. Repetidlo si cambiáis el volumen del piano, el sonido o el sitio del iPad.</li><li>Mejor sin ruido alrededor.</li><li>El micrófono se apaga solo poco después de salir de una actividad. No se guardan grabaciones ni se envía nada: solo una huella de cada tecla en este iPad.</li></ul></div>
  <div><h3>Cómo usarla</h3><ul><li>Seguid el orden de las clases. Un rato corto cada día es mejor que uno largo a la semana.</li><li>La app enseña con Do, Re, Mi y con el pentagrama. Los dibujos de las pegatinas solo sirven para situarse en el piano.</li><li>Las ayudas se retiran solas en las canciones: con dos estrellas desaparecen los nombres de las teclas y con tres se apagan las luces. Si se equivoca dos veces, la luz vuelve.</li><li>En cada canción, primero la derecha, después la izquierda y al final las dos.</li><li>Si su profesora usa otros dedos, mandan los de la profesora.</li></ul></div>
  <div id="inst"><h3>Instalar en el iPad</h3><ol><li>Abre esta página en Safari.</li><li>Pulsa Compartir y luego «Añadir a pantalla de inicio».</li><li>Ábrela desde el icono con conexión la primera vez. Después funciona sin ella.</li></ol></div>
- <p id="diag" style="font-size:14px">Versión 5</p>
+ <p style="font-size:14px">Voz de Mirlo: Piper, modelo «sharvard» en español, a partir del corpus Sharvard (Universidad de Edimburgo, CC BY 3.0), modificada.</p>
+ <p id="diag" style="font-size:14px">Versión 6</p>
  <button class="btn w" id="bRes">Borrar estrellas y progreso</button>
 </div></div></section>
 <div id="fin" hidden></div>
@@ -177,10 +178,18 @@ const mute=s=>{deaf=Math.max(deaf,performance.now()+s*1000)};
 let voice=null;const syn=window.speechSynthesis;let talking=0;
 const pick=()=>{if(!syn)return;const v=syn.getVoices().filter(v=>/^es/i.test(v.lang));voice=v.find(v=>/es.ES/i.test(v.lang)&&/m[oó]nica|marisol|enhanced|premium/i.test(v.name))||v.find(v=>/es.ES/i.test(v.lang))||v[0]||null};
 if(syn){pick();syn.addEventListener?.('voiceschanged',pick)}
-function speak(t){return new Promise(res=>{if(!S.voz||!syn)return res();syn.cancel();const id=++talking,u=new SpeechSynthesisUtterance(t);u.lang='es-ES';if(voice)u.voice=voice;u.rate=.92;u.pitch=1.15;
- const max=1200+t.length*95,end=()=>{if(id===talking){talking=0;deaf=Math.min(deaf,performance.now()+250);mute(.25)}clearTimeout(tm);res()},tm=setTimeout(end,max);
- mute(max/1000);u.onend=u.onerror=end;syn.speak(u);let nq=0;const iv=setInterval(()=>{if(id!==talking)return clearInterval(iv);if(syn.speaking||syn.pending)nq=0;else if(++nq>2){clearInterval(iv);end()}},300)})}
-const hush=()=>{talking=0;syn?.cancel()};
+// Mirlo tiene voz propia (archivos grabados): suena por el mismo canal que las notas, también con el micrófono abierto
+const VOZ={"¡Genial!": 0, "¡Muy bien!": 1, "¡Bravo!": 2, "¡Eso es!": 3, "¡Bien hecho!": 4, "¡Fantástico!": 5, "¿Qué quieres hacer?": 6, "¿Qué nota es?": 7, "Clave de Fa. ¿Qué nota es?": 8, "¡Hola! Soy Mirlo. Vamos a conocer tu piano.": 9, "Las teclas negras van en grupos. Toca todas las parejas de dos.": 10, "¡Muy bien! Ahora toca los grupos de tres.": 11, "El Do vive justo a la izquierda de cada pareja de negras.": 12, "Toca todos los Do. ¡Hay cuatro!": 13, "Los óvalos suenan graves, como un oso.": 14, "Las estrellas están en el centro.": 15, "Las lunas suenan agudas, como un pajarito.": 16, "Toca el óvalo rojo. Es un Do grave.": 17, "Toca la estrella roja. Es el Do del centro.": 18, "Toca la luna roja. ¡También es Do!": 19, "Cada dedo tiene un número. El pulgar es el uno.": 20, "Mano derecha. Pulgar en la estrella roja. Toca Do, Re, Mi.": 21, "Ahora sube y baja.": 22, "¡Con saltitos!": 23, "El dedo cuatro toca Fa. El cinco toca Sol.": 24, "Un dedo para cada tecla. ¡Sube la escalera!": 25, "Y ahora baja. Dedos redonditos, como con una pelota.": 26, "La música se lee como un cuento, hacia la derecha.": 27, "Esta es la clave de Sol. Aquí toca la mano derecha.": 28, "Esta es la clave de Fa. Aquí toca la izquierda.": 29, "Cuando la nota sube en el papel, el sonido sube. ¡Tócalo!": 30, "El Do tiene una rayita que lo atraviesa.": 31, "El Re cuelga debajo. El Mi está en la primera línea.": 32, "Mira las notas y tócalas. Sin luces.": 33, "¡Otra vez! Fíjate bien.": 34, "La clave de Sol se enrosca en la segunda línea. ¡Ahí vive el Sol!": 35, "El Fa va en el espacio de debajo.": 36, "Lee y toca.": 37, "Ahora van salteadas. ¡Tú puedes!": 38, "La nota negra dura un paso.": 39, "Toca Do cuando la nota llegue a la línea roja.": 40, "La blanca dura dos pasos. La redonda, sin palito, cuatro.": 41, "Corta, corta, laaarga.": 42, "Mano izquierda. El meñique va en el óvalo rojo.": 43, "Baja hasta el meñique.": 44, "Meñique en Do, dedo dos en Fa, pulgar en Sol.": 45, "La clave de Fa tiene dos puntos. En medio vive el Fa.": 46, "El Do está en un espacio, más abajo. El Sol, encima del Fa.": 47, "Lee y toca con la izquierda.": 48, "¡Ahora las tres notas!": 49, "Mira la primera nota y el número del dedo. ¡Así sabes dónde va la mano!": 50, "El meñique se estira hasta La y vuelve a su sitio.": 51, "¡Es el principio de Estrellita!": 52, "Pulgar derecho y meñique izquierdo. ¡Los dos a la vez!": 53, "La izquierda toca una vez y aguanta. La derecha sigue.": 54, "La izquierda usa el dos y el cinco. Despacito.": 55, "Ahora el pulgar izquierdo toca Sol.": 56, "Primer trozo, con la mano derecha.": 57, "El mismo trozo, con la izquierda.": 58, "¡Y ahora las dos manos!": 59, "Segundo trozo. ¡Ya casi la tienes!": 60, "Después del Sol vienen La, Si y Do.": 61, "Do, Re, Mi. El pulgar pasa por debajo hasta Fa. ¡Y sigue!": 62, "Baja despacito. El dedo tres pasa por encima.": 63, "Lee estas notas.": 64, "Ahora, con la izquierda.": 65, "Con ritmo.": 66, "¿Reconoces esta canción? Tócala.": 67, "Busca el Do.": 68, "Busca el Re.": 69, "Busca el Mi.": 70, "Busca el Fa.": 71, "Busca el Sol.": 72, "Busca el La.": 73, "Busca el Si.": 74, "Mano derecha. ¿Dónde va el pulgar? Mira la nota.": 75, "Mano izquierda. ¿Dónde va el pulgar? Mira la nota.": 76, "Mano derecha. ¿Dónde va el dedo 2? Mira la nota.": 77, "Mano izquierda. ¿Dónde va el dedo 2? Mira la nota.": 78, "Mano derecha. ¿Dónde va el dedo 3? Mira la nota.": 79, "Mano izquierda. ¿Dónde va el dedo 3? Mira la nota.": 80, "Mano derecha. ¿Dónde va el dedo 4? Mira la nota.": 81, "Mano izquierda. ¿Dónde va el dedo 4? Mira la nota.": 82, "Mano derecha. ¿Dónde va el meñique? Mira la nota.": 83, "Mano izquierda. ¿Dónde va el meñique? Mira la nota.": 84, "Mano derecha. Pon el pulgar en Do, la estrella roja. ¡Tócalo!": 85, "Mano izquierda. Pon el meñique en Do, el óvalo rojo. ¡Tócalo!": 86, "Mano derecha. Pon el dedo 3 en Mi, la estrella amarilla. ¡Tócalo!": 87, "Mano derecha. Pon el meñique en Sol, la estrella verde. ¡Tócalo!": 88, "Mano derecha. Pon el pulgar en Sol, el óvalo verde. ¡Tócalo!": 89, "Mano derecha. Pon el meñique en Mi, la luna amarilla. ¡Tócalo!": 90, "Mano izquierda. Pon el pulgar en Sol, el óvalo verde. ¡Tócalo!": 91, "Hoy, sin luces. ¡Lee la partitura!": 92, "Toca las dos manos a la vez. Sin prisa.": 93, "Toca la tecla que brilla. Sin prisa.": 94, "Toca cuando la nota llegue a la línea roja.": 95, "Escucha mi música y repítela.": 96, "¡Toca lo que quieras!": 97, "Yo digo una nota y tú la buscas.": 98, "Mira la nota y tócala en el piano.": 99},clips=new Map;let sonando=null;
+const clip=async t=>{const k=VOZ[t];if(k==null)return null;if(!clips.has(k))clips.set(k,fetch('voz/'+k+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((y,n)=>audio().decodeAudioData(b,y,n))).catch(()=>{clips.delete(k);return null}));return clips.get(k)};
+async function speak(t){if(!S.voz)return;hush();const id=++nVoz;talking=id;
+ if(abre)await Promise.race([abre,new Promise(r=>setTimeout(r,8000))]);
+ const b=await clip(t);if(id!==talking)return;
+ if(!b){if(!syn||micOn){talking=0;return}return new Promise(res=>{const u=new SpeechSynthesisUtterance(t);u.lang='es-ES';if(voice)u.voice=voice;u.rate=.92;u.pitch=1.15;const max=1200+t.length*95,end=()=>{if(id===talking){talking=0;deaf=Math.min(deaf,performance.now()+200)}clearTimeout(tm);res()},tm=setTimeout(end,max);mute(max/1000);u.onend=u.onerror=end;syn.speak(u)})}
+ const a=audio();if(a.state!=='running')await Promise.race([a.resume().catch(()=>{}),new Promise(r=>setTimeout(r,500))]);if(id!==talking)return;
+ return new Promise(res=>{const n=a.createBufferSource(),g=a.createGain();n.buffer=b;g.gain.value=micOn?1.7:1.15;n.connect(g).connect(out);let ok=0;const end=()=>{if(ok)return;ok=1;clearTimeout(tm);if(sonando===n)sonando=null;if(id===talking){talking=0;deaf=Math.min(deaf,performance.now()+120)}res()},tm=setTimeout(end,b.duration*1000+400);
+  n.onended=end;sonando=n;n.start();mute(b.duration+.12)})}
+let nVoz=0;const hush=()=>{if(talking)deaf=Math.min(deaf,performance.now()+150);talking=0;try{sonando&&sonando.stop()}catch(e){}sonando=null;try{syn&&syn.speaking&&syn.cancel()}catch(e){}};
+const precarga=l=>l.forEach(t=>t&&clip(t));
 let last='';
 function say(t,v=t){last=v;$('txt').textContent=t;const e=document.querySelector('.say');e.classList.remove('sing');void e.offsetWidth;e.classList.add('sing');return speak(v)}
 // ---------- oído: detecta la nota (YIN) y los golpes nuevos
@@ -219,19 +228,19 @@ let pide=null;
 const cosT=F=>{const n=Math.hypot(...F);return n?CAL.t.map(t=>{let a=0;for(let i=0;i<NB;i++)a+=t[i]*F[i];return a/n}):null};
 const par=(q,i,j)=>{const g=GR[i][j],d=1-g*g;if(d<.02)return null;const a=(q[i]-g*q[j])/d,c=(q[j]-g*q[i])/d;return{a,c,p:a*q[i]+c*q[j]}};
 // compara lo que suena con las huellas, de dos formas: solo lo nuevo, y todo lo que suena menos el ruido
-let NV=null;const limpio=v=>v.map((x,i)=>Math.max(0,x-1.6*(NV?NV[i]:0)));
+const MG=[.05,.08];let NV=null;const limpio=v=>v.map((x,i)=>Math.max(0,x-1.6*(NV?NV[i]:0)));
 function decide(V,A,ya){const L=(pide&&(pide.all||pide.any)||[]).map(m=>m-LO),v=limpio(V),a=limpio(A);let mejor=null;
  for(const F of[dif(v,a),v.map(x=>x**.6)]){const q=cosT(F);if(!q)continue;let b=0;for(let i=1;i<37;i++)if(q[i]>q[b])b=i;const bs=q[b];
   const P=ya!=null?[ya-LO,L[0]]:pide?.all?.length===2?L:null;
   if(P&&P[1]!=null){const r=par(q,P[0],P[1]);if(r&&r.a>.16&&r.c>.16&&r.p>.42&&r.p>bs*bs+.025){let bp=0;for(let x=0;x<37;x++)for(let y=x+1;y<37;y++){const z=par(q,x,y);if(z&&z.a>.16&&z.c>.16&&z.p>bp)bp=z.p}if(r.p>=bp-.1)return{ms:P.map(i=>i+LO),q:Math.sqrt(r.p),si:1,F:null}}}
   if(ya!=null)continue;
-  for(const e of L){const mg=bs-q[e];if(q[e]>.5&&mg<(Math.abs(e-b)===12?.1:.16)&&(!mejor?.si||q[e]>mejor.q))mejor={ms:[e+LO],q:q[e],si:1,F:mg<.001&&F}}
+  for(const e of L){const mg=bs-q[e];if(q[e]>.5&&mg<(Math.abs(e-b)===12?MG[0]:MG[1])&&(!mejor?.si||q[e]>mejor.q))mejor={ms:[e+LO],q:q[e],si:1,F:mg<.001&&F}}
   if(!mejor?.si&&(!mejor||bs>mejor.q))mejor={ms:[b+LO],q:bs}}
  return ya!=null?null:mejor}
 // cada acierto claro afina un poco la huella de esa tecla
-let apr=0;function aprende(m,F){const u=unit(F),t=CAL.t[m-LO];CAL.t[m-LO]=unit(t.map((x,i)=>x+.07*u[i]));if(++apr%8===0)setCal(CAL)}
-const guarda=()=>{try{CAL&&localStorage.setItem(CK,JSON.stringify({nz:CAL.nz,t:CAL.t.map(u=>u.map(x=>Math.round(x*999)))}))}catch(e){}};
-let ultS=[],corta=0,malo=null,ultF=null,tU=-9;const limpia=()=>{NV=null;malo=ultF=null;tU=-9};
+let apr=0;function aprende(m,F){const u=unit(F),t=CAL.t[m-LO];{const o=(CAL.o||=CAL.t.map(x=>[...x]))[m-LO],w=unit(t.map((x,i)=>x+.07*u[i]));if(w.reduce((a,x,i)=>a+x*o[i],0)>.93)CAL.t[m-LO]=w}if(++apr%8===0)setCal(CAL)}
+const guarda=()=>{try{CAL&&localStorage.setItem(CK,JSON.stringify({nz:CAL.nz,t:(CAL.o||CAL.t).map(u=>u.map(x=>Math.round(x*999)))}))}catch(e){}};
+const oida=m=>setTimeout(()=>onHear||flash(m,'oida',500),20);let ultS=[],corta=0,malo=null,ultF=null,tU=-9;const limpia=()=>{NV=null;malo=ultF=null;tU=-9};
 let wasD=false,micOn=false,stream=null,src=null,an=null,an2=null,buf=null,sp1=null,sp2=null,ear=null,loopT=0,onHear=null,onRaw=null,stopT=0;
 let hist=[],fl=0,floor=0,cero=0,rein=0,golpe=null,tG=-9,nivel=0,plano=false,abre=null,nTick=0;
 function micStart(){if(micOn)return Promise.resolve(true);return abre||=(abrir().finally(()=>{abre=null}))}
@@ -260,7 +269,7 @@ function hear(){const now=performance.now(),t=now/1000,w=now<deaf;if(w!==wasD){w
  if(++nTick%4===0)medidor();
  if(v<1e-7){if(++cero>70)revive();return}cero=0;
  // mientras habla Mirlo: si suena clara la tecla que toca, se calla y la da por buena
- if(w){hist=[];golpe=null;ear=new Ear();if(CAL&&talking&&pide&&now>tonoT&&!onRaw){const V=vec(),r=decide(V,V);if(r?.si&&r.ms.length===1&&r.q>.87){if(++corta>3){corta=0;hush();deaf=0;tG=tU=t;ultF=r.ms[0];idle=0;heard('He oído: '+nom(r.ms[0]));hit(r.ms[0],'mic',t-.2)}}else corta=0}return}corta=0;
+ if(w){hist=[];golpe=null;ear=new Ear();if(CAL&&talking&&pide&&now>tonoT&&!onRaw){const V=vec(),r=decide(V,V);if(r?.si&&r.ms.length===1&&r.q>.9){if(++corta>6){corta=0;hush();deaf=0;tG=tU=t;ultF=r.ms[0];idle=0;heard('He oído: '+nom(r.ms[0]));hit(r.ms[0],'mic',t-.2)}}else corta=0}return}corta=0;
  floor=!floor?v:v<floor?floor+(v-floor)*.15:floor*1.0025;
  // golpe nuevo: sube el volumen o aparecen frecuencias nuevas
  an.getFloatFrequencyData(sp1);const m1=new Float32Array(170);let sum=0;for(let i=3;i<170;i++){m1[i]=sp1[i]<-130?0:10**(sp1[i]/20);sum+=m1[i]}
@@ -278,14 +287,14 @@ function hear(){const now=performance.now(),t=now/1000,w=now<deaf;if(w!==wasD){w
   if(!golpe)return;const d=t-golpe.t;if(d<.12)return;const r=decide(V2,golpe.a,golpe.ya);
   if(r&&(r.si?r.q>(d<.2?.66:.5):0)){const G0=golpe;idle=0;malo=null;tU=t;ultF=r.ms[r.ms.length-1];ultS=G0.ya!=null?[G0.ya,...r.ms]:r.ms;heard((r.ms.length>1?'¡Las dos! ':'He oído: ')+r.ms.map(nom).join(' y '));if(r.F&&r.q>.8)aprende(r.ms[0],r.F);
    const dos=pide?.all?.length===2;golpe=dos&&r.ms.length===1&&!onHear?{...G0,ya:r.ms[0]}:null;
-   if(onHear)onHear(r.ms[0]);else if(G0.ya!=null)hit(r.ms[1],'mic',G0.t);else if(r.ms.length>1)hit(0,'chord',G0.t);else hit(r.ms[0],'mic',G0.t);return}
+   if(onHear)onHear(r.ms[0]);else if(G0.ya!=null)hit(r.ms[1],'mic',G0.t);else if(r.ms.length>1)hit(0,'chord',G0.t);else hit(r.ms[0],'mic',G0.t);r.ms.forEach(oida);return}
   // equivocada solo si lo tiene claro varias veces seguidas
-  if(r&&!r.si&&r.q>.66){malo=malo&&malo.m===r.ms[0]?{m:malo.m,n:malo.n+1}:{m:r.ms[0],n:1};if(malo.n>=(pide?4:2)&&d>(pide?.24:.14)){const G0=golpe,m=malo.m;golpe=malo=null;if(ultS.includes(m)&&G0.t-tU<.45)return;idle=0;tU=t;ultF=m;ultS=[m];heard('He oído: '+nom(m));if(onHear)onHear(m);else hit(m,'mic',G0.t);return}}
+  if(r&&!r.si&&r.q>.66){malo=malo&&malo.m===r.ms[0]?{m:malo.m,n:malo.n+1}:{m:r.ms[0],n:1};if(malo.n>=(pide?4:2)&&d>(pide?.24:.14)){const G0=golpe,m=malo.m;golpe=malo=null;if(ultS.includes(m)&&G0.t-tU<.45)return;idle=0;tU=t;ultF=m;ultS=[m];heard('He oído: '+nom(m));if(onHear)onHear(m);else hit(m,'mic',G0.t);oida(m);return}}
   if(d>.6){if(golpe.ya==null&&pide&&v>g*2)heard('No lo he oído bien. Tócala otra vez.');golpe=malo=null}return}
  // sin ajuste inicial: reconoce la nota por su altura
  ear.th=1.4;const m=ear.feed(buf,ac.sampleRate,t,g);if(m!=null){heard('He oído: '+nom(m));idle=0;if(onHear)onHear(m);else{if(expect&&expect.length>1&&expect.some(x=>pc(x)===pc(m)))return hit(0,'chord',t-.08);hit(m,'mic',t-.08)}}}
 function revive(){cero=0;if(rein++>5){heard('No me llega sonido. Pulsa «Escuchar mi piano».');micStop();rein=0;return}if(rein>1)plano=!plano;micStop();micStart()}
-function medidor(){if(!$('papas').hidden||!$('niv').hidden){const d=`Versión 5. Micrófono: ${ac.state}, ${ac.sampleRate} Hz, nivel ${Math.round(20*Math.log10(nivel+1e-9))} dB, ruido ${Math.round(20*Math.log10(floor+1e-9))} dB${plano?', modo 2':''}, ajuste ${CAL?'hecho':'sin hacer'}`;$('diag').textContent=d}const p=Math.max(0,Math.min(1,(20*Math.log10(nivel+1e-9)+72)/60))*100;$('mic').style.setProperty('--n',p+'%');$('niv').firstElementChild.style.width=p+'%';if(p>25)rein=0}
+function medidor(){if(!$('papas').hidden||!$('niv').hidden){const d=`Versión 6. Micrófono: ${ac.state}, ${ac.sampleRate} Hz, nivel ${Math.round(20*Math.log10(nivel+1e-9))} dB, ruido ${Math.round(20*Math.log10(floor+1e-9))} dB${plano?', modo 2':''}, ajuste ${CAL?'hecho':'sin hacer'}`;$('diag').textContent=d}const p=Math.max(0,Math.min(1,(20*Math.log10(nivel+1e-9)+72)/60))*100;$('mic').style.setProperty('--n',p+'%');$('niv').firstElementChild.style.width=p+'%';if(p>25)rein=0}
 document.addEventListener('pointerdown',()=>{if(ac&&ac.state!=='running')ac.resume().catch(()=>{})},true);
 function micUI(){$('mic').setAttribute('aria-pressed',micOn);const w=micOn&&performance.now()<deaf;$('mic').style.setProperty('--n','0%');$('mic').lastElementChild.textContent=micOn?(w?'Escucha a Mirlo':'Te escucho'):'Escuchar mi piano';$('mic').classList.toggle('pide',S.solo&&!micOn)}
 const heard=t=>{$('heard').textContent=t};
@@ -379,6 +388,7 @@ const SONGS=[
 const NIV=['','Muy fácil','Fácil','Un poco difícil','Reto de mayores'],NC=['','#138a4e','#1467c9','#d9660b','#c9327e'];
 // ---------- clases
 const N=s=>P(s);
+const BRAVO=['¡Genial!','¡Muy bien!','¡Bravo!','¡Eso es!'];
 const LES=[
 {t:'Las teclas negras',s:'Parejas y tríos',st:[
  {say:'¡Hola! Soy Mirlo. Vamos a conocer tu piano.'},
@@ -506,12 +516,12 @@ function any(ms){return new Promise(res=>{const got={},me=run;kb(LO,HI);let err=
   else if(s!=='mic'||!ms.some(x=>pc(x)===pc(m))){if(!got[m]){err++;flash(m,'bad');$('txt').textContent='Esa no. ¡Prueba otra!'}}}})}
 // colocar las manos: de la primera nota de la partitura a su tecla
 const white=(m,k)=>{while(k){m+=Math.sign(k);if(!isB(m))k-=Math.sign(k)}return m};
+const fraseMano=(n,L,quiz)=>{const D={1:'el pulgar',2:'el dedo 2',3:'el dedo 3',4:'el dedo 4',5:'el meñique'}[n.f],man=L?'izquierda':'derecha';return quiz?`Mano ${man}. ¿Dónde va ${D}? Mira la nota.`:`Mano ${man}. Pon ${D} en ${nom(n.m)}, ${dib(n.m)}. ¡Tócalo!`};
 async function colocar(V,act,{bass,quiz}={}){const me=run;let err=0,put={};
  for(const v of act){const n=V[v]?.find(n=>n.f);if(!n)continue;const L=v===1||bass,man=L?'izquierda':'derecha',lo=white(n.m,L?n.f-5:1-n.f),P5=[0,1,2,3,4].map(i=>white(lo,i)),fi=i=>L?5-i:i+1;
   kb(Math.min(lo,...Object.keys(put).map(Number)),Math.max(P5[4],...Object.keys(put).map(Number)));SF=new Staff([[{...n,d:1,c:null}]],{one:true,bass:L});
   let b=0;const pinta=()=>{const k={...put};if(!quiz)P5.forEach((m,i)=>k[m]={c:'pos',f:fi(i)});if(!quiz||b>1)k[n.m]={c:'hint',f:n.f};mark(k)};pinta();
-  const D={1:'el pulgar',2:'el dedo 2',3:'el dedo 3',4:'el dedo 4',5:'el meñique'}[n.f];
-  say(quiz?`Mano ${man}. ¿Dónde va ${D}? Mira la nota.`:`Mano ${man}. Pon ${D} en ${nom(n.m)}, ${dib(n.m)}. ¡Tócalo!`);
+  say(fraseMano(n,L,quiz));
   pide={any:[n.m]};await new Promise(r=>{onNote=(m,q)=>{if(run!==me)return;if(same(m,n.m,q)){onNote=null;r()}else{b++;err++;flash(m,'bad');$('txt').textContent=b>1?`Es ${nom(n.m)}: ${dib(n.m)}.`:pc(m)===pc(n.m)?`Sí, es ${nom(m)}, pero otro. Mira la clave.`:'Casi. ¡Prueba otra vez!';pinta()}}});
   P5.forEach((m,i)=>put[m]={c:'pos',f:fi(i)});mark({...put,[n.m]:{c:'good',f:n.f}});$('txt').textContent='¡Muy bien! Un dedo en cada tecla.';await wait(quiz?1.3:1,me)}
  return{err,tot:act.length*2}}
@@ -531,7 +541,7 @@ async function demo(V,{bpm=80,act,...o}={}){const me=run,E=evs(V,act);kb(...span
 function hand(f,left){const T=[[34,150,-42],[82,70,-9],[126,48,0],[170,62,8],[212,96,18]],R=[[1,34,160],[2,84,64],[3,128,42],[4,172,56],[5,214,92]];const e=$('hand');let h='<g'+(left?' transform="translate(260 0) scale(-1 1)"':'')+'><g stroke="#f0b48c" stroke-width="36" stroke-linecap="round"><path d="M36 160 88 206M84 66 98 170M128 44v120M172 58 160 168M212 94 186 176"/></g><path d="M78 160q50-22 126 4 10 50-22 86H108Q78 220 78 160Z" fill="#f0b48c"/>';
  for(const[n,x,y]of R)h+=`<circle cx="${x}" cy="${y}" r="16" fill="${f.includes(n)?'#e2352b':'#fff8'}"/><text x="${left?-x:x}" y="${y+8}" ${left?'transform="scale(-1 1)"':''} text-anchor="middle" font-size="23" font-weight="800" fill="${f.includes(n)?'#fff':'#1d1a1c'}">${n}</text>`;e.innerHTML=h+'</g>';e.removeAttribute('hidden')}
 // ---------- actividades
-async function lesson(i){const L=LES[i];back='list:clases';const me=open(L.t);let err=0,tot=0;
+async function lesson(i){const L=LES[i];precarga(L.st.map(s=>s.say));precarga(BRAVO);back='list:clases';const me=open(L.t);let err=0,tot=0;
  for(let k=0;k<L.st.length;k++){const s=L.st[k];clear();labels=true;prog(k/L.st.length);draw();let r=null;const v=s.say&&say(s.say);
   if(s.hand)hand(s.hand,s.left);
   if(s.any)r=await any(s.any);
@@ -540,7 +550,7 @@ async function lesson(i){const L=LES[i];back='list:clases';const me=open(L.t);le
   else if(s.read){labels=false;draws=S.dib2;r=await seq([N(s.read)],{hint:false,bass:s.bass});draws=true}
   else if(s.beat){await v;if(run!==me)return;await press('¡Listo!');if(run!==me)return;hush();r=await beat([N(s.beat)],{bpm:60})}
   else{if(s.staff){const V=s.i?[N(s.staff),N(s.i)]:[N(s.staff)];SF=new Staff(V,{names:s.names,bass:s.bass});SF.i=-1;SF.draw();if(s.names){const o={};V.flat().forEach(n=>o[n.m]={c:'hint'});kb(...span(V.flat()));mark(o)}}if(s.mk){const o={};s.mk.forEach(m=>o[m]={c:'hint'});kb(LO,HI);mark(o)}await press()}
-  if(run!==me)return;if(r){err+=r.err;tot+=r.tot;labels=true;mark({});await say(['¡Genial!','¡Muy bien!','¡Bravo!','¡Eso es!'][k%4]);if(run!==me)return;await wait(.2,me)}}
+  if(run!==me)return;if(r){err+=r.err;tot+=r.tot;labels=true;mark({});await say(BRAVO[k%4]);if(run!==me)return;await wait(.2,me)}}
  prog(1);fin('c'+i,grade(err/(tot||1)),()=>lesson(i),i<LES.length-1?'Siguiente clase: '+LES[i+1].t:'Has terminado todas las clases.')}
 let vel=1;const VE=[['Tortuga',.6],['Gato',.8],['Liebre',1]];
 let mano=0;const MA=[['Mano derecha',[0]],['Mano izquierda',[1]],['Las dos manos',[0,1]]];
@@ -621,7 +631,8 @@ $('bAf').onclick=()=>{audio();calibrar(()=>show('home'),true)};
 $('bCal').onclick=()=>{audio();calibrar(()=>show('home'))};
 $('bTst').onclick=async()=>{const p=S.mic;if(await micStart()){S.mic=p||true;save();$('tst').textContent='Toca una tecla del piano…';onHear=m=>{$('tst').textContent='He oído: '+nom(m)}}else $('tst').textContent=$('heard').textContent};
 setInterval(()=>{if(!$('play').hidden&&!document.hidden&&idle<60){idle+=5;const k=day();S.days[k]=(S.days[k]||0)+5;save()}},5000);
-home();window.__t={revisa,get CAL(){return CAL},get mic(){return{floor,nivel,g:gate(),st:ac?.state}},yin,Ear,chord,evs,SONGS,hit,get S(){return S}};
+home();window.__t={frases(){const F=new Set([...BRAVO,'¡Bien hecho!','¡Fantástico!','¿Qué quieres hacer?','¿Qué nota es?','Clave de Fa. ¿Qué nota es?']);for(const l of LES)for(const s of l.st)s.say&&F.add(s.say);for(const m of[60,62,64,65,67,69,71])F.add('Busca el '+nom(m)+'.');
+ for(let f=1;f<6;f++)for(const L of[0,1])F.add(fraseMano({f,m:60},L,1));const V=(n,L)=>n&&F.add(fraseMano(n,L));for(const s of SONGS){V(s.n.find(n=>n.f),0);s.i&&V(s.i.find(n=>n.f),1)}for(const l of LES)for(const s of l.st)s.pos&&s.pos.forEach((p,k)=>V(N(p)[0],k));return[...F]},decide,vec,revisa,get CAL(){return CAL},get mic(){return{floor,nivel,g:gate(),st:ac?.state}},yin,Ear,chord,evs,SONGS,hit,get S(){return S}};
 }
 </script>
 <script>if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(r=>r.active&&r.active.postMessage('rellenar')).catch(()=>{})</script>

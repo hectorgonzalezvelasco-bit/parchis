@@ -1,5 +1,6 @@
-const C='mipiano-v5',F=['./','index.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
-const fill=()=>caches.open(C).then(c=>c.addAll(F));
+const C='mipiano-v6',F=['./','index.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
+const VOZ=100;
+const fill=()=>caches.open(C).then(c=>c.addAll(F).then(()=>c.addAll(Array.from({length:VOZ},(_,i)=>'voz/'+i+'.mp3')).catch(()=>{})));
 self.addEventListener('install',e=>e.waitUntil(fill().then(()=>self.skipWaiting())));
 // Solo borra sus propias cachés: el parchís comparte dominio
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('mipiano-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
