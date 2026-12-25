@@ -1,4 +1,4 @@
-const C='mipiano-v3',F=['./','index.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
+const C='mipiano-v4',F=['./','index.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
 const fill=()=>caches.open(C).then(c=>c.addAll(F));
 self.addEventListener('install',e=>e.waitUntil(fill().then(()=>self.skipWaiting())));
 // Solo borra sus propias cachés: el parchís comparte dominio
