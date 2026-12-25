@@ -94,7 +94,7 @@ h1,h2,p{margin:0}h1,h2{line-height:1.05;font-weight:800}
 .good{background:var(--ok)!important;color:#fff!important}.bad{background:#b9b3a8!important}
 .fg{width:min(34px,90%);aspect-ratio:1;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;font-size:clamp(14px,2vw,22px);margin-bottom:5px}
 .dib{width:min(30px,86%);margin-top:4px;flex:none}
-.pos{background:#ffe9a8!important}.bk.pos{background:#7a6a3a!important}
+.pos{background:#ffe9a8!important}.bk.good{background:#0a5230!important}.bk.pos{background:#7a6a3a!important}
 </style>
 <section id="play" class="scr" hidden>
  <div class="bar"><button class="ic" id="bBack" aria-label="Salir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4 7 12l8 8"/></svg></button><h2 id="pt"></h2>
@@ -130,12 +130,13 @@ input[type=range]{width:min(220px,45%);accent-color:var(--red);height:44px}
   <label class="row"><span>Dibujos de las pegatinas en las teclas</span><input type="checkbox" id="oCol"></label>
   <label class="row"><span>Sensibilidad del micrófono</span><input type="range" id="oSen" min="1" max="10"></label>
   <div class="row"><span id="calE">Ajuste inicial del piano</span><button class="btn r" id="bCal">Grabar las teclas</button></div>
+  <div class="row" id="rCo"><span>Comprobar: toca y mira qué tecla se ilumina</span><button class="btn w" id="bCo">Comprobar</button></div>
   <div class="row" id="rAf"><span>Segunda pasada: afina las teclas ya grabadas</span><button class="btn w" id="bAf">Afinar</button></div>
   <div class="row"><span id="tst">Prueba: pulsa el botón y toca una tecla del piano</span><button class="btn w" id="bTst">Probar</button></div></div>
  <div><h3>Para que escuche bien</h3><ul><li>Apoya el iPad en el atril, cerca del altavoz del piano, con el volumen del piano a la mitad o más.</li><li>Haced una vez el ajuste inicial: la app guarda cómo suena cada tecla y lo usa en todas las clases. Repetidlo si cambiáis el volumen del piano, el sonido o el sitio del iPad.</li><li>Mejor sin ruido alrededor.</li><li>El micrófono se apaga solo poco después de salir de una actividad. No se guardan grabaciones ni se envía nada: solo una huella de cada tecla en este iPad.</li></ul></div>
  <div><h3>Cómo usarla</h3><ul><li>Seguid el orden de las clases. Un rato corto cada día es mejor que uno largo a la semana.</li><li>La app enseña con Do, Re, Mi y con el pentagrama. Los dibujos de las pegatinas solo sirven para situarse en el piano.</li><li>Las ayudas se retiran solas en las canciones: con dos estrellas desaparecen los nombres de las teclas y con tres se apagan las luces. Si se equivoca dos veces, la luz vuelve.</li><li>En cada canción, primero la derecha, después la izquierda y al final las dos.</li><li>Si su profesora usa otros dedos, mandan los de la profesora.</li></ul></div>
  <div id="inst"><h3>Instalar en el iPad</h3><ol><li>Abre esta página en Safari.</li><li>Pulsa Compartir y luego «Añadir a pantalla de inicio».</li><li>Ábrela desde el icono con conexión la primera vez. Después funciona sin ella.</li></ol></div>
- <p id="diag" style="font-size:14px">Versión 4</p>
+ <p id="diag" style="font-size:14px">Versión 5</p>
  <button class="btn w" id="bRes">Borrar estrellas y progreso</button>
 </div></div></section>
 <div id="fin" hidden></div>
@@ -284,7 +285,7 @@ function hear(){const now=performance.now(),t=now/1000,w=now<deaf;if(w!==wasD){w
  // sin ajuste inicial: reconoce la nota por su altura
  ear.th=1.4;const m=ear.feed(buf,ac.sampleRate,t,g);if(m!=null){heard('He oído: '+nom(m));idle=0;if(onHear)onHear(m);else{if(expect&&expect.length>1&&expect.some(x=>pc(x)===pc(m)))return hit(0,'chord',t-.08);hit(m,'mic',t-.08)}}}
 function revive(){cero=0;if(rein++>5){heard('No me llega sonido. Pulsa «Escuchar mi piano».');micStop();rein=0;return}if(rein>1)plano=!plano;micStop();micStart()}
-function medidor(){if(!$('papas').hidden||!$('niv').hidden){const d=`Versión 4. Micrófono: ${ac.state}, ${ac.sampleRate} Hz, nivel ${Math.round(20*Math.log10(nivel+1e-9))} dB, ruido ${Math.round(20*Math.log10(floor+1e-9))} dB${plano?', modo 2':''}, ajuste ${CAL?'hecho':'sin hacer'}`;$('diag').textContent=d}const p=Math.max(0,Math.min(1,(20*Math.log10(nivel+1e-9)+72)/60))*100;$('mic').style.setProperty('--n',p+'%');$('niv').firstElementChild.style.width=p+'%';if(p>25)rein=0}
+function medidor(){if(!$('papas').hidden||!$('niv').hidden){const d=`Versión 5. Micrófono: ${ac.state}, ${ac.sampleRate} Hz, nivel ${Math.round(20*Math.log10(nivel+1e-9))} dB, ruido ${Math.round(20*Math.log10(floor+1e-9))} dB${plano?', modo 2':''}, ajuste ${CAL?'hecho':'sin hacer'}`;$('diag').textContent=d}const p=Math.max(0,Math.min(1,(20*Math.log10(nivel+1e-9)+72)/60))*100;$('mic').style.setProperty('--n',p+'%');$('niv').firstElementChild.style.width=p+'%';if(p>25)rein=0}
 document.addEventListener('pointerdown',()=>{if(ac&&ac.state!=='running')ac.resume().catch(()=>{})},true);
 function micUI(){$('mic').setAttribute('aria-pressed',micOn);const w=micOn&&performance.now()<deaf;$('mic').style.setProperty('--n','0%');$('mic').lastElementChild.textContent=micOn?(w?'Escucha a Mirlo':'Te escucho'):'Escuchar mi piano';$('mic').classList.toggle('pide',S.solo&&!micOn)}
 const heard=t=>{$('heard').textContent=t};
@@ -304,7 +305,7 @@ function draw(){let[lo,hi]=want;const w=$('ks').clientWidth||innerWidth-16;
   q=0;for(let m=LO;m<=HI;m++)isB(m)?s+=`<rect x="${q*10-3}" width="6" height="12" fill="#1c191b"/>`:q++;mi.innerHTML=s}}
 const mark=o=>{marks=o;draw()};
 const flash=(m,c,ms=280)=>{const e=$('ks').querySelector(`[data-m="${m}"]`);if(e){e.classList.add(c);setTimeout(()=>e.classList.remove(c),ms)}};
-$('ks').addEventListener('pointerdown',e=>{const k=e.target.closest('[data-m]');if(!k)return;e.preventDefault();if(S.solo)return guia();try{k.releasePointerCapture(e.pointerId)}catch(_){}const m=+k.dataset.m;tone(m,.5);flash(m,'on');idle=0;hit(m,'touch')});
+$('ks').addEventListener('pointerdown',e=>{const k=e.target.closest('[data-m]');if(!k)return;e.preventDefault();if(toca)return toca(+k.dataset.m);if(S.solo)return guia();try{k.releasePointerCapture(e.pointerId)}catch(_){}const m=+k.dataset.m;tone(m,.5);flash(m,'on');idle=0;hit(m,'touch')});
 $('ks').addEventListener('click',e=>{if(e.detail===0){if(S.solo)return guia();const k=e.target.closest('[data-m]');if(k){tone(+k.dataset.m,.5);hit(+k.dataset.m,'touch')}}});
 function guia(){if(micOn)heard('Toca en tu piano de verdad. Aquí solo miramos.');else micStart()}
 let onNote=null;const hit=(m,s,t)=>onNote&&onNote(m,s,t);
@@ -463,7 +464,7 @@ const LES=[
 ];
 // ---------- navegación
 let back='home',idle=0;
-function show(id){run++;hush();onNote=null;onHear=null;expect=null;if(id!=='play'&&micOn)luego();onRaw=null;pide=null;for(const s of document.querySelectorAll('.scr'))s.hidden=s.id!==id;$('fin').hidden=true;if(id==='home')home()}
+function show(id){run++;hush();onNote=null;onHear=null;toca=null;expect=null;if(id!=='play'&&micOn)luego();onRaw=null;pide=null;for(const s of document.querySelectorAll('.scr'))s.hidden=s.id!==id;$('fin').hidden=true;if(id==='home')home()}
 function home(){$('hi').textContent=S.name?'El piano de '+S.name:'Mi piano mágico';const tot=Object.values(S.stars).reduce((a,b)=>a+b,0);$('stars').innerHTML=STAR(1)+tot;$('stars').setAttribute('aria-label',tot+' estrellas');
  const i=LES.findIndex((l,i)=>!S.stars['c'+i]),b=$('next');const l=i<0?null:LES[i];
  b.innerHTML=`<span>${l?'Tu próxima clase':'¡Clases terminadas!'}<b>${l?l.t:'A por las canciones'}</b></span><svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="23" fill="#e2352b"/><path d="m18 13 16 10-16 10Z" fill="#fff"/></svg>`;
@@ -574,7 +575,7 @@ function libre(){back='home';open('Tocar libre');kb(60,84);say('¡Toca lo que qu
 // ---------- ajuste inicial: conocer el piano
 let salta=false;const antes=f=>()=>{if(!S.solo||salta)return f();if(!CAL)return calibrar(f);if(!mirado){mirado=true;const m=revisa(CAL.t);if(m.length>18)return calibrar(f);if(m.length)return calibrar(f,false,m)}f()};let mirado=false;
 async function calibrar(f,afina,solo){back='home';const me=open('Conocer tu piano');hush();deaf=0;kb(LO,HI);$('niv').hidden=false;labels=true;
- $('txt').textContent=solo?`Hay ${solo.length} ${solo.length===1?'tecla que no quedó bien grabada':'teclas que no quedaron bien grabadas'}. Vamos a repetir solo ${solo.length===1?'esa':'esas'}.`:afina?'Vamos a repasar todas las teclas. Esta vez, tócalas como toca ella.':'Voy a aprender cómo suena cada tecla de tu piano. Solo se hace una vez y tarda unos dos minutos.';
+ $('txt').textContent=solo?`${solo.length===1?'Vamos a repetir una tecla: '+nom(LO+solo[0])+'.':'Hay '+solo.length+' teclas que no quedaron bien grabadas. Vamos a repetir solo esas.'}`:afina?'Vamos a repasar todas las teclas. Esta vez, tócalas como toca ella.':'Voy a aprender cómo suena cada tecla de tu piano. Solo se hace una vez y tarda unos dos minutos.';
  await new Promise(r=>acts([['Empezar',r,'r'],['Ahora no',()=>{salta=true;f?f():show('home')},'w']]));if(run!==me)return;
  $('acts').innerHTML='';if(!await micStart()||run!==me){if(run===me)acts([['Probar otra vez',()=>calibrar(f,afina,solo),'r']]);return}
  $('txt').textContent='Primero, silencio…';const nz=[];let maxV=0;await new Promise(r=>{const t0=performance.now()/1000;onRaw=(t,v)=>{maxV=Math.max(maxV,v);if(t-t0>.6)nz.push(v);if(t-t0>2.6){onRaw=null;r()}};setTimeout(()=>{if(onRaw&&!nz.length&&run===me){heard('No me llega sonido del micrófono. Cierra la app y ábrela otra vez.');acts([['Probar otra vez',()=>{micStop();calibrar(f,afina,solo)},'r']])}},9000)});if(run!==me)return;
@@ -598,14 +599,24 @@ async function calibrar(f,afina,solo){back='home';const me=open('Conocer tu pian
   av=0;flash(LO+i,'good');heard('¡Guardada!');n++;if(n===W.length){onRaw=null;r()}else i=W[n];if(n<W.length)setTimeout(()=>run===me&&pinta(),160)}});
  if(run!==me)return;const ml=revisa(T);if(!solo&&ml.length&&ml.length<20){setCal({nz:N,t:T});guarda();return calibrar(f,false,ml)}
  setCal({nz:N,t:T});try{localStorage.setItem(CK,JSON.stringify({nz:N,t:T.map(u=>u.map(x=>Math.round(x*999)))}))}catch(e){}
- prog(1);kb(LO,HI);mark({});$('txt').textContent='¡Ya conozco tu piano! Toca varias teclas para comprobarlo.';heard('');
- onHear=m=>{mark({[m]:{c:'good'}});kb(Math.max(LO,m-7),Math.min(HI,m+7))};
- acts([['¡Funciona!',()=>{onHear=null;f?f():show('home')},'r'],['Repasar para afinar',()=>{onHear=null;calibrar(f,true)},'w'],['Grabar de cero',()=>{onHear=null;calibrar(f)},'w']])}
+ guarda();mirado=true;comprobar(f,true)}
+// comprobar: toca su piano y se ilumina la tecla que la app reconoce
+let toca=null,visto=new Set;
+async function comprobar(f,nueva){back='home';if(!solas)visto=new Set;solas=false;const me=open('Comprobar las teclas');hush();deaf=0;kb(LO,HI);$('niv').hidden=false;const fin=()=>{onHear=toca=null;f?f():show('home')};
+ $('txt').textContent=(nueva?'¡Ya conozco tu piano! ':'')+'Toca las teclas de tu piano. Se iluminará la que oigo.';
+ let ult=null;const pinta=()=>{const k={};visto.forEach(m=>k[m]={c:'good'});if(ult!=null)k[ult]={c:'hint'};mark(k);prog(visto.size/37)};pinta();
+ const menu=()=>acts([['¡Funciona!',fin,'r'],['Repasar para afinar',()=>{onHear=toca=null;calibrar(f,true)},'w'],['Grabar de cero',()=>{onHear=toca=null;calibrar(f)},'w']]);menu();
+ if(!await micStart()||run!==me)return;heard('¿Se enciende otra? Pulsa en la pantalla la tecla que has tocado.');
+ onHear=m=>{if(run!==me)return;ult=m;visto.add(m);pinta();const b=$('big');b.hidden=false;b.textContent=nom(m);b.style.background=COL[pc(m)];
+  $('txt').textContent=visto.size===37?'¡Las 37 teclas funcionan!':`He oído ${nom(m)}, ${isB(m)?'una negra':dib(m)}. Llevas ${visto.size} de 37.`;heard('¿Se enciende otra? Pulsa en la pantalla la tecla que has tocado.')};
+ toca=m=>{const mala=ult;$('txt').textContent=`¿Repetir la grabación de ${nom(m)}, ${isB(m)?'la negra':dib(m)}?`;acts([['Repetir '+nom(m),()=>{onHear=toca=null;visto.delete(m);if(mala!=null&&mala!==m)visto.delete(mala);solas=true;calibrar(f,false,[m-LO])},'r'],['No, seguir',()=>{menu();$('txt').textContent='Sigue tocando teclas.'},'w']])}}
+let solas=false;
 // ---------- mayores
 $('bPap').onclick=()=>{show('papas');const d=[];for(let i=6;i>=0;i--){const x=new Date();x.setDate(x.getDate()-i);d.push([Math.round((S.days[day(x)]||0)/60),['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'][x.getDay()]])}const mx=Math.max(10,...d.map(x=>x[0]));
- $('week').innerHTML=d.map(x=>`<div>${x[0]}<i style="height:${x[0]/mx*80}px"></i>${x[1]}</div>`).join('');$('oName').value=S.name;$('oVoz').checked=S.voz;$('oNom').checked=S.nom;$('oCol').checked=S.col;$('oBaj').checked=S.bajo;$('oSol').checked=S.solo;$('rAf').hidden=!CAL;$('calE').textContent=CAL?'Ajuste inicial: teclas guardadas':'Ajuste inicial: sin hacer';$('oSen').value=S.sen;$('inst').hidden=!!(navigator.standalone||matchMedia('(display-mode:standalone)').matches);$('bRes').textContent='Borrar estrellas y progreso';rs=0};
+ $('week').innerHTML=d.map(x=>`<div>${x[0]}<i style="height:${x[0]/mx*80}px"></i>${x[1]}</div>`).join('');$('oName').value=S.name;$('oVoz').checked=S.voz;$('oNom').checked=S.nom;$('oCol').checked=S.col;$('oBaj').checked=S.bajo;$('oSol').checked=S.solo;$('rAf').hidden=$('rCo').hidden=!CAL;$('calE').textContent=CAL?'Ajuste inicial: teclas guardadas':'Ajuste inicial: sin hacer';$('oSen').value=S.sen;$('inst').hidden=!!(navigator.standalone||matchMedia('(display-mode:standalone)').matches);$('bRes').textContent='Borrar estrellas y progreso';rs=0};
 let rs=0;$('oName').oninput=e=>{S.name=e.target.value.trim();save()};for(const[i,k]of[['oVoz','voz'],['oNom','nom'],['oCol','col'],['oBaj','bajo'],['oSol','solo']])$(i).onchange=e=>{S[k]=e.target.checked;save()};$('oSen').oninput=e=>{S.sen=+e.target.value;save()};
 $('bRes').onclick=()=>{if(!rs){rs=1;$('bRes').textContent='¿Seguro? Pulsa otra vez para borrar';return}S.stars={};S.days={};save();$('bPap').onclick();$('bRes').textContent='Borrado'};
+$('bCo').onclick=()=>{audio();comprobar(()=>show('home'))};
 $('bAf').onclick=()=>{audio();calibrar(()=>show('home'),true)};
 $('bCal').onclick=()=>{audio();calibrar(()=>show('home'))};
 $('bTst').onclick=async()=>{const p=S.mic;if(await micStart()){S.mic=p||true;save();$('tst').textContent='Toca una tecla del piano…';onHear=m=>{$('tst').textContent='He oído: '+nom(m)}}else $('tst').textContent=$('heard').textContent};
