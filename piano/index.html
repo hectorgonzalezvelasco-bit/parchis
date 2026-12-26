@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <title>Mi piano mágico</title>
-<meta name="claude:search" content="App para que una niña o un niño aprenda a tocar un piano de 37 teclas. Pechiazulina, una pajarita azul, da instrucciones habladas, la app escucha el piano por el micrófono y comprueba cada nota. Tiene clases, canciones fáciles, juegos de notas y piano libre, sobre fondo amarillo con un piano negro.">
+<meta name="claude:search" content="App para que una niña o un niño aprenda a tocar un piano de 37 teclas. Pechiazul, un pajarito de garganta azul, da instrucciones habladas, la app escucha el piano por el micrófono y comprueba cada nota. Tiene clases, canciones fáciles, juegos de notas y piano libre, sobre fondo amarillo con un piano negro.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="theme-color" content="#ffc933"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mi piano"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="robots" content="noindex">
@@ -38,10 +38,11 @@ h1,h2,p{margin:0}h1,h2{line-height:1.05;font-weight:800}
 .keys button:active{box-shadow:inset 0 -3px 0 #d9d4c8;transform:translateY(3px)}
 .keys svg{width:clamp(40px,7vw,78px);height:clamp(40px,7vw,78px)}
 .keys i{position:absolute;top:0;width:13%;height:34%;background:linear-gradient(90deg,#3d393c,var(--lac) 30%);border-radius:0 0 10px 10px;transform:translateX(-50%);pointer-events:none}
+#uBtn{width:64px;height:64px;flex:none;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 4px 0 #0002;overflow:hidden}#uBtn svg{width:52px;height:52px;margin-top:6px}
 #stars{display:flex;align-items:center;gap:6px;font-size:26px;font-weight:800}#stars svg{width:34px}
 </style>
 <main id="home" class="scr">
- <div class="bar"><h1 id="hi">Mi piano mágico</h1><button id="stars"></button><button class="ic" id="bPap" aria-label="Para mayores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button></div>
+ <div class="bar"><button id="uBtn" aria-label="Cambiar de usuario"></button><h1 id="hi">Mi piano mágico</h1><button id="stars"></button><button class="ic" id="bPap" aria-label="Para mayores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button></div>
  <div class="pno"><svg class="bird" data-bird></svg>
   <div class="top"><button class="sheet" id="hoyB"><span><span id="hoyT"></span><b id="hoyR"></b></span><svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="23" fill="#1f66b8"/><path d="M33 23a10 10 0 1 1-3-7.200M31 9v8h-8" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="sheet" id="next"></button></div>
   <div class="keys">
@@ -145,24 +146,34 @@ input[type=range]{width:min(220px,45%);accent-color:var(--red);height:44px}
   <div class="row" id="rAf"><span>Segunda pasada: afina las teclas ya grabadas</span><button class="btn w" id="bAf">Afinar</button></div>
   <div class="row"><span id="tst">Prueba: pulsa el botón y toca una tecla del piano</span><button class="btn w" id="bTst">Probar</button></div></div>
  <div><h3>Para que escuche bien</h3><ul><li>Apoya el iPad en el atril, cerca del altavoz del piano, con el volumen del piano a la mitad o más.</li><li>Haced una vez el ajuste inicial: la app guarda cómo suena cada tecla y lo usa en todas las clases. Repetidlo si cambiáis el volumen del piano, el sonido o el sitio del iPad.</li><li>Mejor sin ruido alrededor.</li><li>El micrófono se apaga solo poco después de salir de una actividad. No se guardan grabaciones ni se envía nada: solo una huella de cada tecla en este iPad.</li></ul></div>
- <div><h3>Cómo usarla</h3><ul><li>Cada día: primero «El rato de hoy», unos diez minutos de repaso, y luego la próxima clase o una canción. Un rato corto cada día es mejor que uno largo a la semana.</li><li>El repaso elige las notas que más le cuestan: si falla una, vuelve antes; si la sabe, tarda más en salir.</li><li>Las canciones se aprenden así: por trozos, paso a paso, con ritmo y, cuando tiene dos estrellas, de memoria.</li><li>La app enseña con Do, Re, Mi y con el pentagrama. Los dibujos de las pegatinas solo sirven para situarse en el piano.</li><li>Las ayudas se retiran solas en las canciones: con dos estrellas desaparecen los nombres de las teclas y con tres se apagan las luces. Si se equivoca dos veces, la luz vuelve.</li><li>En cada canción, primero la derecha, después la izquierda y al final las dos.</li><li>Si su profesora usa otros dedos, mandan los de la profesora.</li></ul></div>
+ <div><h3>¿Qué nivel alcanza?</h3><p>Es un curso de iniciación. Los niveles 1 a 3 equivalen a empezar desde cero; el 4 y el 5, a leer y tocar piezas sencillas con las dos manos. Los niveles 6 y 7 se acercan a parte de lo que se trabaja en el primer curso de enseñanzas elementales, que suele empezar a los ocho años. No sustituye a su profesora: la app no ve la postura ni la mano, y no enseña a tocar con expresión.</p></div>
+ <div><h3>Cómo usarla</h3><ul><li>Cada día: primero «El rato de hoy», unos diez minutos de repaso, y luego la próxima clase o una canción. Un rato corto cada día es mejor que uno largo a la semana.</li><li>Una o dos clases nuevas al día son suficientes. Cada ejercicio se toca dos veces, con luces y sin ellas, y desde el nivel 1 se empieza recordando algo anterior.</li><li>El repaso elige las notas que más le cuestan: si falla una, vuelve antes; si la sabe, tarda más en salir.</li><li>Las canciones se aprenden así: por trozos, paso a paso, con ritmo y, cuando tiene dos estrellas, de memoria.</li><li>La app enseña con Do, Re, Mi y con el pentagrama. Los dibujos de las pegatinas solo sirven para situarse en el piano.</li><li>Las ayudas se retiran solas en las canciones: con dos estrellas desaparecen los nombres de las teclas y con tres se apagan las luces. Si se equivoca dos veces, la luz vuelve.</li><li>En cada canción, primero la derecha, después la izquierda y al final las dos.</li><li>Si su profesora usa otros dedos, mandan los de la profesora.</li></ul></div>
  <div id="inst"><h3>Instalar en el iPad</h3><ol><li>Abre esta página en Safari.</li><li>Pulsa Compartir y luego «Añadir a pantalla de inicio».</li><li>Ábrela desde el icono con conexión la primera vez. Después funciona sin ella.</li></ol></div>
- <div id="cred"><h3>Créditos</h3><p>Mi piano mágico es una app gratuita, sin anuncios y sin registro. No recoge datos: el progreso y el sonido se quedan en este dispositivo.</p><p>Contacto y sugerencias: <a href="mailto:hectorgonzalezvelasco@gmail.com">hectorgonzalezvelasco@gmail.com</a></p><p style="font-size:14px">Creada con ayuda de Claude. Voz de Pechiazulina: Piper, modelo «sharvard» en español, a partir del corpus Sharvard (Universidad de Edimburgo, CC BY 3.0), modificada. Tipografía Baloo 2 y claves de Noto Music (licencia OFL). Todas las canciones son populares o de dominio público, en arreglos sencillos.</p></div>
- <p id="diag" style="font-size:14px">Versión 1.0.8</p>
- <button class="btn w" id="bRes">Borrar estrellas y progreso</button>
+ <div id="cred"><h3>Créditos</h3><p>Mi piano mágico es una app gratuita, sin anuncios y sin registro. No recoge datos: el progreso y el sonido se quedan en este dispositivo.</p><p>Contacto y sugerencias: <a href="mailto:hectorgonzalezvelasco@gmail.com">hectorgonzalezvelasco@gmail.com</a></p><p style="font-size:14px">Creada con ayuda de Claude. Voz de Pechiazul: Piper, modelo «sharvard» en español, a partir del corpus Sharvard (Universidad de Edimburgo, CC BY 3.0), modificada. Tipografía Baloo 2 y claves de Noto Music (licencia OFL). Todas las canciones son populares o de dominio público, en arreglos sencillos.</p></div>
+ <p id="diag" style="font-size:14px">Versión 1.0.9</p>
+ <div><h3>Pianistas</h3><p>Hasta cuatro, cada uno con sus estrellas, canciones y repasos. Las teclas grabadas se comparten, porque el piano es el mismo.</p><div id="uL"></div></div>
+ <button class="btn w" id="bRes">Borrar el progreso de este pianista</button>
 </div></div></section>
 <style>
 #pre{position:fixed;inset:0;background:var(--sun);z-index:10;display:grid;place-content:center;justify-items:center;gap:18px;text-align:center;padding:20px}
 #pre .bird{height:min(30vh,230px)}#pre h2{font-size:clamp(30px,5.5vw,50px)}#pre input{width:min(420px,84vw);font-size:28px;text-align:center}
 </style>
-<form id="pre" hidden><svg class="bird" data-bird></svg><h2>¡Hola! Soy Pechiazulina. ¿Cómo te llamas?</h2><input type="text" id="preN" maxlength="16" autocomplete="off" autocapitalize="words" aria-label="Tu nombre"><div style="display:flex;gap:12px"><button class="btn r" type="submit">¡Empezar!</button><button class="btn w" type="button" id="preX">Ahora no</button></div></form>
+<form id="pre" hidden><svg class="bird" data-bird></svg><h2>¡Hola! Soy Pechiazul. ¿Cómo te llamas?</h2><input type="text" id="preN" maxlength="16" autocomplete="off" autocapitalize="words" aria-label="Tu nombre"><div style="display:flex;gap:12px"><button class="btn r" type="submit">¡Empezar!</button><button class="btn w" type="button" id="preX">Ahora no</button></div></form>
+<style>
+#quienes{position:fixed;inset:0;background:var(--sun);z-index:10;overflow:auto;display:grid;align-content:center;justify-items:center;gap:26px;padding:calc(20px + env(safe-area-inset-top)) 20px 20px;text-align:center}#quienes h2{font-size:clamp(32px,6vw,58px)}
+#us{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,210px));justify-content:center;gap:16px;width:min(960px,100%)}
+#us button{background:#fff;border-radius:26px;padding:16px 10px;display:grid;justify-items:center;align-content:center;gap:4px;font-size:25px;line-height:1.1;box-shadow:0 6px 0 #0002;min-height:210px;overflow-wrap:anywhere}#us button:active{transform:translateY(4px)}
+#us button>svg{height:112px}#us small{display:flex;align-items:center;gap:4px;font-size:18px;font-weight:700}#us small svg{width:22px}#us .mas{background:#fff7;box-shadow:none;border:4px dashed #0003}
+@media(max-width:600px){#us{grid-template-columns:repeat(2,minmax(0,1fr))}#uBtn{width:50px;height:50px}#uBtn svg{width:40px;height:40px}#home h1{font-size:24px}}
+</style>
+<div id="quienes" hidden><h2>¿Quién toca hoy?</h2><div id="us"></div></div>
 <div id="fin" hidden></div>
 
 <script>
 {
-const $=i=>document.getElementById(i),CL={"sol": "M314 801Q300 854 291 906Q282 958 282 1012Q282 1059 288 1100Q295 1142 307 1177Q320 1217 341 1252Q362 1288 386 1311Q409 1334 427 1334Q451 1334 493 1249Q514 1206 524 1156Q534 1106 534 1049Q534 978 515 908Q496 837 460 775Q423 713 372 666L407 498Q422 500 432 501Q442 502 447 502Q508 502 556 468Q604 433 632 377Q661 321 661 254Q661 177 622 116Q582 54 503 25Q508 8 532 -117Q538 -147 541 -164Q544 -182 545 -195Q546 -208 546 -225Q546 -275 522 -314Q497 -354 456 -376Q414 -398 363 -398Q311 -398 271 -378Q231 -359 208 -324Q185 -290 185 -245Q185 -197 212 -165Q238 -133 287 -133Q329 -133 356 -164Q382 -194 382 -236Q382 -272 357 -299Q332 -326 292 -326H282Q308 -365 364 -365Q433 -365 472 -320Q511 -275 511 -205Q511 -188 507 -160Q503 -131 493 -91Q483 -51 478 -25Q472 1 470 12Q436 2 390 2Q304 2 222 52Q142 102 96 184Q50 266 50 361Q50 451 91 530Q132 609 192 675Q253 741 314 801ZM341 826Q364 838 390 870Q416 903 440 945Q464 987 479 1030Q494 1072 494 1106Q494 1142 483 1163Q472 1184 445 1184Q421 1184 398 1162Q376 1140 358 1104Q341 1067 331 1022Q321 977 321 930Q321 898 328 872Q334 846 341 826ZM495 55Q593 97 593 227Q593 270 571 306Q549 341 512 362Q475 383 429 383ZM398 379Q371 373 347 354Q323 334 308 306Q294 279 294 248Q294 223 307 196Q320 170 339 154Q352 142 365 136Q380 129 380 123Q380 120 370 117Q332 126 302 151Q271 176 254 212Q236 247 236 287Q236 330 254 370Q271 410 302 442Q334 474 374 490L345 641Q229 547 174 456Q120 366 120 277Q120 212 154 156Q188 100 247 66Q306 31 380 31Q400 31 420 35Q441 39 464 45Z", "fa": "M50 123Q216 231 288 301Q336 348 373 408Q410 469 432 536Q453 603 453 669Q453 728 435 774Q417 819 383 845Q349 871 302 871Q284 871 264 867Q245 863 224 855Q181 839 158 814Q135 788 135 765Q135 756 143 752Q151 748 158 748Q168 748 183 752Q190 754 196 755Q203 756 210 756Q248 756 272 734Q296 711 296 674Q296 638 266 612Q236 586 195 586Q146 586 111 617Q76 648 76 697Q76 756 109 802Q142 848 198 874Q255 900 324 900Q400 900 460 867Q520 834 556 776Q591 719 591 646Q591 551 538 464Q511 419 476 379Q442 339 389 298Q336 256 256 208Q176 160 57 101ZM687 809Q710 809 726 793Q742 777 742 754Q742 731 726 716Q710 700 687 700Q664 700 648 716Q632 731 632 754Q632 777 648 793Q664 809 687 809ZM687 589Q710 589 726 573Q742 557 742 534Q742 511 726 496Q710 480 687 480Q664 480 648 496Q632 511 632 534Q632 557 648 573Q664 589 687 589Z"};
-const NOM=['Do','Do#','Re','Re#','Mi','Fa','Fa#','Sol','Sol#','La','La#','Si'],COL=['#cf2e2e','#b3402a','#d9660b','#a8741a','#94830f','#1f66b8','#2c5f95','#138a5e','#3f55b8','#8a3fa8','#8f3a94','#c95f86'];
-const pc=m=>(m%12+12)%12,isB=m=>[1,3,6,8,10].includes(pc(m)),nom=m=>NOM[pc(m)].replace('#','♯'),dic=m=>NOM[pc(m)].replace('#',' sostenido'),LO=48,HI=84;
+let BEM=false;const $=i=>document.getElementById(i),CL={"sol": "M314 801Q300 854 291 906Q282 958 282 1012Q282 1059 288 1100Q295 1142 307 1177Q320 1217 341 1252Q362 1288 386 1311Q409 1334 427 1334Q451 1334 493 1249Q514 1206 524 1156Q534 1106 534 1049Q534 978 515 908Q496 837 460 775Q423 713 372 666L407 498Q422 500 432 501Q442 502 447 502Q508 502 556 468Q604 433 632 377Q661 321 661 254Q661 177 622 116Q582 54 503 25Q508 8 532 -117Q538 -147 541 -164Q544 -182 545 -195Q546 -208 546 -225Q546 -275 522 -314Q497 -354 456 -376Q414 -398 363 -398Q311 -398 271 -378Q231 -359 208 -324Q185 -290 185 -245Q185 -197 212 -165Q238 -133 287 -133Q329 -133 356 -164Q382 -194 382 -236Q382 -272 357 -299Q332 -326 292 -326H282Q308 -365 364 -365Q433 -365 472 -320Q511 -275 511 -205Q511 -188 507 -160Q503 -131 493 -91Q483 -51 478 -25Q472 1 470 12Q436 2 390 2Q304 2 222 52Q142 102 96 184Q50 266 50 361Q50 451 91 530Q132 609 192 675Q253 741 314 801ZM341 826Q364 838 390 870Q416 903 440 945Q464 987 479 1030Q494 1072 494 1106Q494 1142 483 1163Q472 1184 445 1184Q421 1184 398 1162Q376 1140 358 1104Q341 1067 331 1022Q321 977 321 930Q321 898 328 872Q334 846 341 826ZM495 55Q593 97 593 227Q593 270 571 306Q549 341 512 362Q475 383 429 383ZM398 379Q371 373 347 354Q323 334 308 306Q294 279 294 248Q294 223 307 196Q320 170 339 154Q352 142 365 136Q380 129 380 123Q380 120 370 117Q332 126 302 151Q271 176 254 212Q236 247 236 287Q236 330 254 370Q271 410 302 442Q334 474 374 490L345 641Q229 547 174 456Q120 366 120 277Q120 212 154 156Q188 100 247 66Q306 31 380 31Q400 31 420 35Q441 39 464 45Z", "fa": "M50 123Q216 231 288 301Q336 348 373 408Q410 469 432 536Q453 603 453 669Q453 728 435 774Q417 819 383 845Q349 871 302 871Q284 871 264 867Q245 863 224 855Q181 839 158 814Q135 788 135 765Q135 756 143 752Q151 748 158 748Q168 748 183 752Q190 754 196 755Q203 756 210 756Q248 756 272 734Q296 711 296 674Q296 638 266 612Q236 586 195 586Q146 586 111 617Q76 648 76 697Q76 756 109 802Q142 848 198 874Q255 900 324 900Q400 900 460 867Q520 834 556 776Q591 719 591 646Q591 551 538 464Q511 419 476 379Q442 339 389 298Q336 256 256 208Q176 160 57 101ZM687 809Q710 809 726 793Q742 777 742 754Q742 731 726 716Q710 700 687 700Q664 700 648 716Q632 731 632 754Q632 777 648 793Q664 809 687 809ZM687 589Q710 589 726 573Q742 557 742 534Q742 511 726 496Q710 480 687 480Q664 480 648 496Q632 511 632 534Q632 557 648 573Q664 589 687 589Z"};
+const NOMB=['Do','Re♭','Re','Mi♭','Mi','Fa','Sol♭','Sol','La♭','La','Si♭','Si'],NOM=['Do','Do#','Re','Re#','Mi','Fa','Fa#','Sol','Sol#','La','La#','Si'],COL=['#cf2e2e','#b3402a','#d9660b','#a8741a','#94830f','#1f66b8','#2c5f95','#138a5e','#3f55b8','#8a3fa8','#8f3a94','#c95f86'];
+const pc=m=>(m%12+12)%12,isB=m=>[1,3,6,8,10].includes(pc(m)),nom=m=>BEM?NOMB[pc(m)]:NOM[pc(m)].replace('#','♯'),dic=m=>NOM[pc(m)].replace('#',' sostenido'),LO=48,HI=84;
 // dibujos de las pegatinas del piano: óvalo, estrella, luna y diamante (sin letras)
 const FORM=m=>m<60?0:m<72?1:m<84?2:3,DIB=['<ellipse cx="12" cy="12" rx="8" ry="10.500"/>','<path d="m12 1.500 3.200 6.700 7.300.9-5.400 5 1.500 7.300L12 17.800l-6.600 3.600 1.500-7.300-5.400-5 7.300-.9Z"/>','<path d="M15 1.500A11 11 0 1 0 22 17 9 9 0 0 1 15 1.500Z"/>','<path d="M6 3h12l5 6-11 13L1 9Z"/>'];
 const CN=[['rojo','roja'],0,['naranja','naranja'],0,['amarillo','amarilla'],['azul','azul'],0,['verde','verde'],0,['morado','morada'],0,['rosa','rosa']];
@@ -170,13 +181,19 @@ const dib=m=>{const f=FORM(m),c=CN[pc(m)];return c?['el óvalo','la estrella','l
 const wait=(s,k=run)=>new Promise(r=>setTimeout(()=>k===run&&r(),s*1000));
 let run=0;
 // ---------- guardado
-const KEY='mipiano1';let S={stars:{},days:{},name:'',voz:true,nom:true,col:true,sen:6,mic:false,dib2:true,solo:true,nt:{},mem:{},rec:0,hoy:'',bajo:false};
-try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const KEY='mipiano1',MAXU=4,NUEVO=()=>({stars:{},days:{},name:'',voz:true,nom:true,col:true,sen:6,mic:false,dib2:true,solo:true,nt:{},mem:{},rec:0,hoy:'',bajo:false,clases:{}});
+const lee1=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},guarda1=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},llave=u=>u?KEY+'_'+u:KEY;
+let U=lee1(KEY+'u');if(!U||!Array.isArray(U.ids)||!U.ids.length)U={ids:[0],act:0};if(!U.ids.includes(U.act))U.act=U.ids[0];
+let S=Object.assign(NUEVO(),lee1(llave(U.act)));
+const save=()=>guarda1(llave(U.act),S);
+function cambia(u){U.act=u;guarda1(KEY+'u',U);S=Object.assign(NUEVO(),lee1(llave(u)));salud=0;oidas.clear();vel=1;mano=0}
+function nuevoU(){const u=[0,1,2,3].find(x=>!U.ids.includes(x));if(u==null)return;const{sen,mic,solo}=S;U.ids.push(u);guarda1(llave(u),Object.assign(NUEVO(),{sen,mic,solo,pre:1}));cambia(u)}
+function borraU(u){if(U.ids.length<2)return;U.ids=U.ids.filter(x=>x!==u);try{localStorage.removeItem(llave(u))}catch(e){}cambia(U.act===u?U.ids[0]:U.act)}
 const day=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 // ---------- dibujos
 const BIRD='<ellipse cx="66" cy="140" rx="34" ry="4" fill="#0002"/><path d="M58 112v26m-9 0h15M76 112v26m-9 0h15" stroke="#4a3a33" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M34 88 2 116l10 6 34-14Z" fill="#5a4030"/><path d="M34 88 16 104l8 10 22-6Z" fill="#c4622d"/><path d="M28 84C28 58 42 50 48 40 54 18 72 10 90 14c20 4 28 22 22 42-2 40-24 62-50 62-20 0-34-14-34-34Z" fill="#8a664c"/><path d="M36 98c16 12 40 10 58-12 8-8 14-18 18-30 2 44-22 62-50 62-12 0-21-8-26-20Z" fill="#fbf1de"/><path d="M83 47c9 5 20 4 29 1 3 17-2 34-12 45-13-7-20-25-17-46Z" fill="#1c6fd6"/><path d="M100 93c6-6 9-13 11-21 1 10-2 20-9 29-4-1-8-3-11-6 3 0 6-1 9-2Z" fill="#c4622d"/><ellipse cx="101" cy="66" rx="6.500" ry="8.500" fill="#f08a34"/><path d="M36 78c8-14 28-16 42-6-2 18-16 30-36 26Z" fill="#684a36"/><path d="M44 88c10 2 20-2 27-10" stroke="#a9825f" stroke-width="3" fill="none" stroke-linecap="round"/><path d="m110 30 28 8-28 7Z" fill="#3b3330"/><path d="M78 24c8-7 22-7 32 1-10-2-22-2-32-1Z" fill="#fbf1de"/><circle cx="95" cy="33" r="8" fill="#17120f"/><circle cx="98" cy="30" r="2.600" fill="#fff"/>';
 for(const b of document.querySelectorAll('[data-bird]')){b.setAttribute('viewBox','0 0 142 146');b.setAttribute('aria-hidden','true');b.innerHTML=BIRD}
+const AZ=['#1c6fd6','#d3362c','#138a5e','#8a3fa8'],ave=u=>`<svg viewBox="0 0 142 146" aria-hidden="true">${BIRD.replace('#1c6fd6',AZ[u])}</svg>`;
 const STAR=on=>`<svg viewBox="0 0 40 40" aria-hidden="true"><path d="m20 3 5.200 11 12 1.500-8.900 8.300 2.400 12L20 30l-10.700 5.800 2.400-12L2.800 15.500l12-1.500Z" fill="${on?'#e2352b':'#0002'}" stroke="${on?'#a81f18':'none'}" stroke-width="1.500" stroke-linejoin="round"/></svg>`;
 const stars=n=>`<span class="st" role="img" aria-label="${n} de 3 estrellas">${[1,2,3].map(i=>STAR(i<=n)).join('')}</span>`;
 // ---------- sonido
@@ -194,9 +211,9 @@ const mute=s=>{deaf=Math.max(deaf,performance.now()+s*1000)};
 let voice=null;const syn=window.speechSynthesis;let talking=0;
 const pick=()=>{if(!syn)return;const v=syn.getVoices().filter(v=>/^es/i.test(v.lang));voice=v.find(v=>/es.ES/i.test(v.lang)&&/m[oó]nica|marisol|enhanced|premium/i.test(v.name))||v.find(v=>/es.ES/i.test(v.lang))||v[0]||null};
 if(syn){pick();syn.addEventListener?.('voiceschanged',pick)}
-// Pechiazulina tiene voz propia (archivos grabados): suena por el mismo canal que las notas, también con el micrófono abierto
+// Pechiazul tiene voz propia (archivos grabados): suena por el mismo canal que las notas, también con el micrófono abierto
 const NOMS=new Set(["aaron", "abel", "abril", "adrian", "adriana", "agustin", "ainhoa", "aitana", "aitor", "alba", "alberto", "alejandra", "alejandro", "alex", "alicia", "alma", "alonso", "alvaro", "amelia", "ana", "anabelen", "anamaria", "ander", "andrea", "andres", "angel", "angela", "antia", "antonio", "ariadna", "arnau", "arturo", "asier", "aurora", "azahara", "beatriz", "belen", "benjamin", "bianca", "biel", "blanca", "brais", "bruna", "bruno", "camila", "candela", "candelaria", "carla", "carlos", "carlota", "carmen", "carolina", "catalina", "cayetana", "cecilia", "celia", "cesar", "chloe", "clara", "claudia", "covadonga", "cris", "cristian", "cristina", "dafne", "dani", "daniel", "daniela", "dario", "david", "debora", "diana", "diego", "dylan", "eduardo", "elena", "elsa", "emilia", "emilio", "emma", "enrique", "enzo", "eric", "erika", "ernesto", "esteban", "estela", "esther", "eugenia", "eva", "fatima", "felix", "fernanda", "fernando", "flavia", "francisco", "gabriel", "gabriela", "gael", "gala", "gerard", "gerardo", "german", "gloria", "gonzalo", "greta", "guillermo", "gustavo", "hector", "helena", "hugo", "ian", "ignacio", "iker", "india", "ines", "iratxe", "irene", "iria", "isaac", "isabel", "isabella", "ismael", "itziar", "ivan", "ivet", "izan", "jacobo", "jaime", "jairo", "jan", "jana", "javi", "javier", "jesus", "jimena", "joana", "joaquin", "joel", "jon", "jorge", "jose", "joseluis", "josemanuel", "juan", "juana", "juanjose", "judith", "julia", "julian", "julio", "laia", "lara", "laura", "leandro", "leire", "leo", "leonor", "leyla", "leyre", "lia", "liam", "lidia", "lina", "lola", "lorena", "lorenzo", "luca", "lucas", "lucia", "lucio", "luis", "luna", "luz", "macarena", "maite", "malena", "mama", "manuel", "manuela", "mar", "mara", "marc", "marco", "marcos", "margarita", "maria", "mariajesus", "mariajose", "mariana", "marina", "mario", "marisol", "marta", "marti", "martin", "martina", "mateo", "mauro", "max", "mencia", "mercedes", "mia", "miguel", "miguelangel", "mikel", "minerva", "miriam", "moises", "monica", "nacho", "nahia", "naiara", "natalia", "nayara", "nel", "nerea", "nicolas", "nil", "noa", "noah", "noelia", "nora", "nuria", "olaya", "olga", "oliver", "olivia", "omar", "oscar", "pablo", "paloma", "papa", "patricia", "pau", "paula", "pedro", "pelayo", "pilar", "pol", "rafael", "ramon", "raquel", "raul", "rebeca", "regina", "ricardo", "rita", "roberto", "rocio", "rodrigo", "rosa", "rosalia", "rosario", "ruben", "ruth", "salma", "salvador", "samara", "samuel", "sandra", "santi", "santiago", "sara", "saul", "sebastian", "selena", "sergio", "silvia", "simon", "sira", "sofi", "sofia", "soledad", "sonia", "susana", "tamara", "telmo", "teo", "teresa", "thiago", "tomas", "triana", "unai", "uxia", "valentina", "valeria", "vanesa", "vega", "vera", "veronica", "vicente", "victor", "victoria", "violeta", "virginia", "xana", "xoel", "xuan", "yago", "yaiza", "yara", "yerai", "yeray", "yolanda", "zacarias", "zaira", "zoe"]),slug=n=>n.toLowerCase().normalize('NFD').replace(/[^a-z]/g,''),quien=()=>{const n=slug(S.name),p=slug(S.name.split(' ')[0]);return NOMS.has(n)?n:NOMS.has(p)?p:''};
-const VOZ={"¡Genial!": 0, "¡Muy bien!": 1, "¡Bravo!": 2, "¡Eso es!": 3, "¡Bien hecho!": 4, "¡Fantástico!": 5, "¿Qué quieres hacer?": 6, "¿Qué nota es?": 7, "Clave de Fa. ¿Qué nota es?": 8, "Las teclas negras van en grupos. Toca todas las parejas de dos.": 10, "¡Muy bien! Ahora toca los grupos de tres.": 11, "El Do vive justo a la izquierda de cada pareja de negras.": 12, "Toca todos los Do. ¡Hay cuatro!": 13, "Los óvalos suenan graves, como un oso.": 14, "Las estrellas están en el centro.": 15, "Las lunas suenan agudas, como un pajarito.": 16, "Toca el óvalo rojo. Es un Do grave.": 17, "Toca la estrella roja. Es el Do del centro.": 18, "Toca la luna roja. ¡También es Do!": 19, "Cada dedo tiene un número. El pulgar es el uno.": 20, "Mano derecha. Pulgar en la estrella roja. Toca Do, Re, Mi.": 21, "Ahora sube y baja.": 22, "¡Con saltitos!": 23, "El dedo cuatro toca Fa. El cinco toca Sol.": 24, "Un dedo para cada tecla. ¡Sube la escalera!": 25, "Y ahora baja. Dedos redonditos, como con una pelota.": 26, "La música se lee como un cuento, hacia la derecha.": 27, "Esta es la clave de Sol. Aquí toca la mano derecha.": 28, "Esta es la clave de Fa. Aquí toca la izquierda.": 29, "Cuando la nota sube en el papel, el sonido sube. ¡Tócalo!": 30, "El Do tiene una rayita que lo atraviesa.": 31, "El Re cuelga debajo. El Mi está en la primera línea.": 32, "Mira las notas y tócalas. Sin luces.": 33, "¡Otra vez! Fíjate bien.": 34, "La clave de Sol se enrosca en la segunda línea. ¡Ahí vive el Sol!": 35, "El Fa va en el espacio de debajo.": 36, "Lee y toca.": 37, "Ahora van salteadas. ¡Tú puedes!": 38, "La nota negra dura un paso.": 39, "Toca Do cuando la nota llegue a la línea roja.": 40, "La blanca dura dos pasos. La redonda, sin palito, cuatro.": 41, "Corta, corta, laaarga.": 42, "Mano izquierda. El meñique va en el óvalo rojo.": 43, "Baja hasta el meñique.": 44, "Meñique en Do, dedo dos en Fa, pulgar en Sol.": 45, "La clave de Fa tiene dos puntos. En medio vive el Fa.": 46, "El Do está en un espacio, más abajo. El Sol, encima del Fa.": 47, "Lee y toca con la izquierda.": 48, "¡Ahora las tres notas!": 49, "Mira la primera nota y el número del dedo. ¡Así sabes dónde va la mano!": 50, "El meñique se estira hasta La y vuelve a su sitio.": 51, "¡Es el principio de Estrellita!": 52, "Pulgar derecho y meñique izquierdo. ¡Los dos a la vez!": 53, "La izquierda toca una vez y aguanta. La derecha sigue.": 54, "La izquierda usa el dos y el cinco. Despacito.": 55, "Ahora el pulgar izquierdo toca Sol.": 56, "Primer trozo, con la mano derecha.": 57, "El mismo trozo, con la izquierda.": 58, "¡Y ahora las dos manos!": 59, "Segundo trozo. ¡Ya casi la tienes!": 60, "Después del Sol vienen La, Si y Do.": 61, "Do, Re, Mi. El pulgar pasa por debajo hasta Fa. ¡Y sigue!": 62, "Baja despacito. El dedo tres pasa por encima.": 63, "Lee estas notas.": 64, "Ahora, con la izquierda.": 65, "Con ritmo.": 66, "¿Reconoces esta canción? Tócala.": 67, "Busca el Do.": 68, "Busca el Re.": 69, "Busca el Mi.": 70, "Busca el Fa.": 71, "Busca el Sol.": 72, "Busca el La.": 73, "Busca el Si.": 74, "Mano derecha. ¿Dónde va el pulgar? Mira la nota.": 75, "Mano izquierda. ¿Dónde va el pulgar? Mira la nota.": 76, "Mano derecha. ¿Dónde va el dedo 2? Mira la nota.": 77, "Mano izquierda. ¿Dónde va el dedo 2? Mira la nota.": 78, "Mano derecha. ¿Dónde va el dedo 3? Mira la nota.": 79, "Mano izquierda. ¿Dónde va el dedo 3? Mira la nota.": 80, "Mano derecha. ¿Dónde va el dedo 4? Mira la nota.": 81, "Mano izquierda. ¿Dónde va el dedo 4? Mira la nota.": 82, "Mano derecha. ¿Dónde va el meñique? Mira la nota.": 83, "Mano izquierda. ¿Dónde va el meñique? Mira la nota.": 84, "Mano derecha. Pon el pulgar en Do, la estrella roja. ¡Tócalo!": 85, "Mano izquierda. Pon el meñique en Do, el óvalo rojo. ¡Tócalo!": 86, "Mano derecha. Pon el dedo 3 en Mi, la estrella amarilla. ¡Tócalo!": 87, "Mano derecha. Pon el meñique en Sol, la estrella verde. ¡Tócalo!": 88, "Mano derecha. Pon el pulgar en Sol, el óvalo verde. ¡Tócalo!": 89, "Mano derecha. Pon el meñique en Mi, la luna amarilla. ¡Tócalo!": 90, "Mano izquierda. Pon el pulgar en Sol, el óvalo verde. ¡Tócalo!": 91, "Hoy, sin luces. ¡Lee la partitura!": 92, "Toca las dos manos a la vez. Sin prisa.": 93, "Toca la tecla que brilla. Sin prisa.": 94, "Toca cuando la nota llegue a la línea roja.": 95, "Escucha mi música y repítela.": 96, "¡Toca lo que quieras!": 97, "Yo digo una nota y tú la buscas.": 98, "Mira la nota y tócala en el piano.": 99, "Siéntate en el centro del piano, con los pies apoyados.": 100, "Espalda recta y hombros sueltos, como si durmieran.": 101, "La mano es una cueva redonda. ¡Que quepa un pollito dentro!": 102, "¿Cómo van los dedos?": 103, "Toca con la mano redonda, sin aplastar al pollito.": 104, "Tres dedos: Mi, Re, Do.": 105, "Lo mismo, dos veces.": 106, "Cuatro veces Do y cuatro veces Re.": 107, "Mírala bien, porque se va a esconder.": 108, "¡Y ahora, la canción entera!": 109, "El pentagrama tiene cinco líneas. Estas notas están en una línea.": 110, "Y entre las líneas hay cuatro espacios. Estas notas están en un espacio.": 111, "¿Cuántas líneas tiene el pentagrama?": 112, "¿Dónde está esta nota?": 113, "¿Y esta?": 114, "¿Y esta otra?": 115, "Si la siguiente nota está un poquito más arriba, usa el dedo de al lado.": 116, "¿Qué hacen estas notas?": 117, "¿Y estas?": 118, "¿Y estas de aquí?": 119, "Fíjate si sube, baja o se repite. ¡Y toca!": 120, "De línea a línea hay un salto: te saltas un dedo.": 121, "Toca los saltos.": 122, "Detective, ¿qué notas son? Tócalas.": 123, "Cuidado, hay saltos grandes.": 124, "Mira esta pista. ¡Se va a esconder!": 125, "Lee esta canción. ¿Te suena?": 126, "Las rayas verticales separan los compases. En cada uno contamos hasta cuatro.": 127, "¿Cuántos pasos hay en cada compás?": 128, "Cuenta en voz alta: uno, dos, tres, cuatro.": 129, "Aquí contamos hasta tres. La blanca con puntito dura tres pasos.": 130, "¿Cuánto dura la blanca con puntito?": 131, "¡Baila con los dedos! Uno, dos, tres.": 132, "La corchea lleva una banderita. Dos corcheas caben en un paso.": 133, "¿Cuál es más rápida?": 134, "Camina, corre, camina.": 135, "Sube y baja la escalera con la izquierda.": 136, "¿Reconoces la canción? Ahora la toca la izquierda.": 137, "Notas largas y tranquilas, con ritmo.": 138, "¿Y esto?": 140, "Lee y toca con la derecha.": 141, "La derecha pregunta.": 142, "La izquierda contesta.": 143, "Empieza la derecha y al final entran juntas.": 144, "Primero, la derecha sola.": 145, "La izquierda solo tiene dos notas largas.": 146, "¡Juntas! Despacio y sin miedo.": 147, "Y este es el final de la canción.": 148, "Este dibujo es un sostenido. Quiere decir: toca la tecla de al lado, a la derecha.": 149, "Fa, Fa sostenido, Sol.": 150, "¿Dónde está el Fa sostenido?": 151, "¡Así empieza Para Elisa!": 152, "La letra pe quiere decir piano: suave, como un ratón.": 153, "Sube suave, de puntillas.": 154, "La letra efe quiere decir forte: fuerte, como un elefante.": 155, "Baja con pasos de elefante.": 156, "¿Qué quiere decir forte?": 157, "Mira, canta por dentro y toca sin partitura.": 158, "Ahora un poco más larga.": 159, "¡Esta la conoces muy bien!": 160, "Mano derecha. Pon el dedo 4 en Sol, la estrella verde. ¡Tócalo!": 161, "Mano derecha. Pon el pulgar en La, la estrella morada. ¡Tócalo!": 162, "Mano derecha. Pon el meñique en Re, la luna naranja. ¡Tócalo!": 163, "¡Ahora tú, de memoria!": 164, "Primero, calentamos los dedos.": 165, "Ahora, la mano izquierda.": 166, "Repasamos las notas. ¿Cuál es?": 167, "Un poco de ritmo.": 168, "Y para terminar, un trocito que ya conoces.": 169, "Este trocito, con luces.": 170, "Otra vez, ahora sin luces.": 171, "Algunas notas se han escondido. ¿Te acuerdas?": 172, "¡Toda la canción de memoria!": 173, "Tienes un minuto. ¿Cuántas notas lees?": 174, "Escucha dos sonidos. ¿Sube, baja o es igual?": 175, "Mira bien las notas, porque se van a esconder.": 176, "¡Hola! Soy Pechiazulina. Vamos a conocer tu piano.": 9, "Las muñecas flotan a la altura de las teclas. Ni hundidas ni en montaña.": 139, "El pulgar toca de ladito, con el borde.": 177, "¿Qué dedo es el número uno?": 178, "¿Con qué mano se toca esto?": 179, "Cinco dedos, cinco teclas seguidas. Cada dedo cuida la suya.": 180, "Si el pulgar derecho está en Do, ¿quién toca el Sol?": 181, "Mano derecha. Pon el meñique en Do, la luna roja. ¡Tócalo!": 182, "Mano derecha. Pon el dedo 2 en Fa, la estrella azul. ¡Tócalo!": 183, "¿La repetimos? Así consigues otra estrella.": 184, "¡Tres estrellas! Ya te la sabes.": 185, "Casi lo tienes. ¿Lo repetimos?": 186, "Pulsa el botón rojo. Es tu siguiente paso.": 187},clips=new Map;let sonando=null;
+const VOZ={"¡Genial!": 0, "¡Muy bien!": 1, "¡Bravo!": 2, "¡Eso es!": 3, "¡Bien hecho!": 4, "¡Fantástico!": 5, "¿Qué quieres hacer?": 6, "¿Qué nota es?": 7, "Clave de Fa. ¿Qué nota es?": 8, "Las teclas negras van en grupos. Toca todas las parejas de dos.": 10, "¡Muy bien! Ahora toca los grupos de tres.": 11, "El Do vive justo a la izquierda de cada pareja de negras.": 12, "Toca todos los Do. ¡Hay cuatro!": 13, "Los óvalos suenan graves, como un oso.": 14, "Las estrellas están en el centro.": 15, "Las lunas suenan agudas, como un pajarito.": 16, "Toca el óvalo rojo. Es un Do grave.": 17, "Toca la estrella roja. Es el Do del centro.": 18, "Toca la luna roja. ¡También es Do!": 19, "Cada dedo tiene un número. El pulgar es el uno.": 20, "Mano derecha. Pulgar en la estrella roja. Toca Do, Re, Mi.": 21, "Ahora sube y baja.": 22, "¡Con saltitos!": 23, "El dedo cuatro toca Fa. El cinco toca Sol.": 24, "Un dedo para cada tecla. ¡Sube la escalera!": 25, "Y ahora baja. Dedos redonditos, como con una pelota.": 26, "La música se lee como un cuento, hacia la derecha.": 27, "Esta es la clave de Sol. Aquí toca la mano derecha.": 28, "Esta es la clave de Fa. Aquí toca la izquierda.": 29, "Cuando la nota sube en el papel, el sonido sube. ¡Tócalo!": 30, "El Do tiene una rayita que lo atraviesa.": 31, "El Re cuelga debajo. El Mi está en la primera línea.": 32, "Mira las notas y tócalas. Sin luces.": 33, "¡Otra vez! Fíjate bien.": 34, "La clave de Sol se enrosca en la segunda línea. ¡Ahí vive el Sol!": 35, "El Fa va en el espacio de debajo.": 36, "Lee y toca.": 37, "Ahora van salteadas. ¡Tú puedes!": 38, "La nota negra dura un paso.": 39, "Toca Do cuando la nota llegue a la línea roja.": 40, "La blanca dura dos pasos. La redonda, sin palito, cuatro.": 41, "Corta, corta, laaarga.": 42, "Mano izquierda. El meñique va en el óvalo rojo.": 43, "Baja hasta el meñique.": 44, "Meñique en Do, dedo dos en Fa, pulgar en Sol.": 45, "La clave de Fa tiene dos puntos. En medio vive el Fa.": 46, "El Do está en un espacio, más abajo. El Sol, encima del Fa.": 47, "Lee y toca con la izquierda.": 48, "¡Ahora las tres notas!": 49, "Mira la primera nota y el número del dedo. ¡Así sabes dónde va la mano!": 50, "El meñique se estira hasta La y vuelve a su sitio.": 51, "¡Es el principio de Estrellita!": 52, "Pulgar derecho y meñique izquierdo. ¡Los dos a la vez!": 53, "La izquierda toca una vez y aguanta. La derecha sigue.": 54, "La izquierda usa el dos y el cinco. Despacito.": 55, "Ahora el pulgar izquierdo toca Sol.": 56, "Primer trozo, con la mano derecha.": 57, "El mismo trozo, con la izquierda.": 58, "¡Y ahora las dos manos!": 59, "Segundo trozo. ¡Ya casi la tienes!": 60, "Después del Sol vienen La, Si y Do.": 61, "Do, Re, Mi. El pulgar pasa por debajo hasta Fa. ¡Y sigue!": 62, "Baja despacito. El dedo tres pasa por encima.": 63, "Lee estas notas.": 64, "Ahora, con la izquierda.": 65, "Con ritmo.": 66, "¿Reconoces esta canción? Tócala.": 67, "Busca el Do.": 68, "Busca el Re.": 69, "Busca el Mi.": 70, "Busca el Fa.": 71, "Busca el Sol.": 72, "Busca el La.": 73, "Busca el Si.": 74, "Mano derecha. ¿Dónde va el pulgar? Mira la nota.": 75, "Mano izquierda. ¿Dónde va el pulgar? Mira la nota.": 76, "Mano derecha. ¿Dónde va el dedo 2? Mira la nota.": 77, "Mano izquierda. ¿Dónde va el dedo 2? Mira la nota.": 78, "Mano derecha. ¿Dónde va el dedo 3? Mira la nota.": 79, "Mano izquierda. ¿Dónde va el dedo 3? Mira la nota.": 80, "Mano derecha. ¿Dónde va el dedo 4? Mira la nota.": 81, "Mano izquierda. ¿Dónde va el dedo 4? Mira la nota.": 82, "Mano derecha. ¿Dónde va el meñique? Mira la nota.": 83, "Mano izquierda. ¿Dónde va el meñique? Mira la nota.": 84, "Mano derecha. Pon el pulgar en Do, la estrella roja. ¡Tócalo!": 85, "Mano izquierda. Pon el meñique en Do, el óvalo rojo. ¡Tócalo!": 86, "Mano derecha. Pon el dedo 3 en Mi, la estrella amarilla. ¡Tócalo!": 87, "Mano derecha. Pon el meñique en Sol, la estrella verde. ¡Tócalo!": 88, "Mano derecha. Pon el pulgar en Sol, el óvalo verde. ¡Tócalo!": 89, "Mano derecha. Pon el meñique en Mi, la luna amarilla. ¡Tócalo!": 90, "Mano izquierda. Pon el pulgar en Sol, el óvalo verde. ¡Tócalo!": 91, "Hoy, sin luces. ¡Lee la partitura!": 92, "Toca las dos manos a la vez. Sin prisa.": 93, "Toca la tecla que brilla. Sin prisa.": 94, "Toca cuando la nota llegue a la línea roja.": 95, "Escucha mi música y repítela.": 96, "¡Toca lo que quieras!": 97, "Yo digo una nota y tú la buscas.": 98, "Mira la nota y tócala en el piano.": 99, "Siéntate en el centro del piano, con los pies apoyados.": 100, "Espalda recta y hombros sueltos, como si durmieran.": 101, "La mano es una cueva redonda. ¡Que quepa un pollito dentro!": 102, "¿Cómo van los dedos?": 103, "Toca con la mano redonda, sin aplastar al pollito.": 104, "Tres dedos: Mi, Re, Do.": 105, "Lo mismo, dos veces.": 106, "Cuatro veces Do y cuatro veces Re.": 107, "Mírala bien, porque se va a esconder.": 108, "¡Y ahora, la canción entera!": 109, "El pentagrama tiene cinco líneas. Estas notas están en una línea.": 110, "Y entre las líneas hay cuatro espacios. Estas notas están en un espacio.": 111, "¿Cuántas líneas tiene el pentagrama?": 112, "¿Dónde está esta nota?": 113, "¿Y esta?": 114, "¿Y esta otra?": 115, "Si la siguiente nota está un poquito más arriba, usa el dedo de al lado.": 116, "¿Qué hacen estas notas?": 117, "¿Y estas?": 118, "¿Y estas de aquí?": 119, "Fíjate si sube, baja o se repite. ¡Y toca!": 120, "De línea a línea hay un salto: te saltas un dedo.": 121, "Toca los saltos.": 122, "Detective, ¿qué notas son? Tócalas.": 123, "Cuidado, hay saltos grandes.": 124, "Mira esta pista. ¡Se va a esconder!": 125, "Lee esta canción. ¿Te suena?": 126, "Las rayas verticales separan los compases. En cada uno contamos hasta cuatro.": 127, "¿Cuántos pasos hay en cada compás?": 128, "Cuenta en voz alta: uno, dos, tres, cuatro.": 129, "Aquí contamos hasta tres. La blanca con puntito dura tres pasos.": 130, "¿Cuánto dura la blanca con puntito?": 131, "¡Baila con los dedos! Uno, dos, tres.": 132, "La corchea lleva una banderita. Dos corcheas caben en un paso.": 133, "¿Cuál es más rápida?": 134, "Camina, corre, camina.": 135, "Sube y baja la escalera con la izquierda.": 136, "¿Reconoces la canción? Ahora la toca la izquierda.": 137, "Notas largas y tranquilas, con ritmo.": 138, "¿Y esto?": 140, "Lee y toca con la derecha.": 141, "La derecha pregunta.": 142, "La izquierda contesta.": 143, "Empieza la derecha y al final entran juntas.": 144, "Primero, la derecha sola.": 145, "La izquierda solo tiene dos notas largas.": 146, "¡Juntas! Despacio y sin miedo.": 147, "Y este es el final de la canción.": 148, "Este dibujo es un sostenido. Quiere decir: toca la tecla de al lado, a la derecha.": 149, "Fa, Fa sostenido, Sol.": 150, "¿Dónde está el Fa sostenido?": 151, "¡Así empieza Para Elisa!": 152, "La letra pe quiere decir piano: suave, como un ratón.": 153, "Sube suave, de puntillas.": 154, "La letra efe quiere decir forte: fuerte, como un elefante.": 155, "Baja con pasos de elefante.": 156, "¿Qué quiere decir forte?": 157, "Mira, canta por dentro y toca sin partitura.": 158, "Ahora un poco más larga.": 159, "¡Esta la conoces muy bien!": 160, "Mano derecha. Pon el dedo 4 en Sol, la estrella verde. ¡Tócalo!": 161, "Mano derecha. Pon el pulgar en La, la estrella morada. ¡Tócalo!": 162, "Mano derecha. Pon el meñique en Re, la luna naranja. ¡Tócalo!": 163, "¡Ahora tú, de memoria!": 164, "Primero, calentamos los dedos.": 165, "Ahora, la mano izquierda.": 166, "Repasamos las notas. ¿Cuál es?": 167, "Un poco de ritmo.": 168, "Y para terminar, un trocito que ya conoces.": 169, "Este trocito, con luces.": 170, "Otra vez, ahora sin luces.": 171, "Algunas notas se han escondido. ¿Te acuerdas?": 172, "¡Toda la canción de memoria!": 173, "Tienes un minuto. ¿Cuántas notas lees?": 174, "Escucha dos sonidos. ¿Sube, baja o es igual?": 175, "Mira bien las notas, porque se van a esconder.": 176, "Las muñecas flotan a la altura de las teclas. Ni hundidas ni en montaña.": 139, "El pulgar toca de ladito, con el borde.": 177, "¿Qué dedo es el número uno?": 178, "¿Con qué mano se toca esto?": 179, "Cinco dedos, cinco teclas seguidas. Cada dedo cuida la suya.": 180, "Si el pulgar derecho está en Do, ¿quién toca el Sol?": 181, "Mano derecha. Pon el meñique en Do, la luna roja. ¡Tócalo!": 182, "Mano derecha. Pon el dedo 2 en Fa, la estrella azul. ¡Tócalo!": 183, "¿La repetimos? Así consigues otra estrella.": 184, "¡Tres estrellas! Ya te la sabes.": 185, "Casi lo tienes. ¿Lo repetimos?": 186, "Pulsa el botón rojo. Es tu siguiente paso.": 187, "Primero, recordamos algo que ya sabes.": 9, "Otra vez, mirando la partitura.": 188, "¡Muy bien! Ahora, un poquito más rápido.": 189, "Otra vez, despacito.": 190, "¡Hola! Soy Pechiazul. Vamos a conocer tu piano.": 191, "Cierra los ojos y escucha. A la izquierda, grave. A la derecha, agudo.": 192, "¿Cómo suena esto?": 193, "¿Y esto cómo suena?": 194, "¿El sonido sube o baja?": 195, "Toca todos los Do, del más grave al más agudo.": 196, "Apoya los cinco dedos en sus teclas. Solo se mueve el que toca.": 197, "Uno y dos, como si caminaran.": 198, "Ahora, el dos y el tres.": 199, "El tres y el cuatro. ¡Este cuesta más!": 200, "El cuatro y el cinco. Despacio, sin apretar.": 201, "Si un dedo no toca, ¿qué hace?": 202, "Repasamos. Do con su rayita, Re colgando y Mi en la primera línea.": 203, "¿Cómo se llama esta nota?": 204, "¿Y cómo se llama esta?": 205, "¿Cuál es esta nota?": 206, "Di el nombre en voz alta mientras tocas.": 207, "Una más. Primero mira, luego toca.": 208, "Lee este trozo. Va subiendo por la escalera.": 209, "Aquí las notas se repiten.": 210, "Y así termina.": 211, "Junta los dos últimos trozos.": 212, "¿Qué hacían las notas al principio?": 213, "Este dibujo es un silencio. Dura un paso y no se toca nada.": 214, "¿Qué hago cuando veo un silencio?": 215, "Tres notas y un silencio. ¡No te adelantes!": 217, "En esta música contamos hasta dos, como los pasos: izquierda, derecha.": 218, "¡Marchamos! Uno, dos. Uno, dos.": 219, "El vals se cuenta hasta tres. ¿Y la marcha?": 220, "Otra marcha, ahora bajando.": 221, "¿Qué nota dura cuatro pasos?": 222, "Blancas y negras mezcladas.": 223, "Cuidado con las dos corcheas del medio.": 224, "Con silencios. ¡Escucha el hueco!": 225, "La izquierda necesita más práctica. ¡Vamos a despertarla!": 226, "El cinco y el cuatro, muy despacio.": 227, "El cuatro y el tres.": 228, "Tres, dos, uno. ¡Estos corren más!": 229, "Con saltitos.": 230, "Entre el Do y el Fa viven el Re y el Mi.": 231, "El Re está en la línea del medio. ¿Cuál es esta?": 232, "¿Y esta, en clave de Fa?": 233, "Lee con la izquierda, paso a paso.": 234, "Ahora, las cinco notas.": 235, "La izquierda también puede cantar.": 236, "Ahora baja.": 237, "Y el final.": 238, "¡Toda seguida! Que suene como una voz.": 239, "Junta los pulgares. Si una mano se abre, la otra también. ¡Como un espejo!": 240, "Pulgar con pulgar, dos con dos.": 241, "Las manos se separan, dedo a dedo.": 242, "Y vuelven a encontrarse.": 243, "La izquierda se balancea: Do, Sol, Do, Sol.": 244, "La derecha canta.": 245, "Juntas. La izquierda, más suave.": 246, "¿Qué mano debe sonar un poco más?": 247, "Primer trozo, con las dos manos.": 248, "La izquierda cambia a Sol y vuelve a Do.": 249, "Este ya lo conoces.": 250, "¡Y el final!": 251, "Esta curva es una ligadura. Los dedos se dan la mano, sin huecos.": 252, "Toca ligado, como un tobogán.": 253, "Estos puntitos son el picado. Notas cortitas, que saltan.": 254, "Toca picado, como gotas de lluvia.": 255, "¿Cómo se toca esto?": 256, "¿Y esto cómo se toca?": 257, "Esta especie de be pequeña es un bemol. Toca la tecla de al lado, a la izquierda.": 258, "La, Si bemol, Do.": 259, "El sostenido va a la derecha. ¿Y el bemol?": 260, "Cinco notas con un bemol. Pulgar en Fa.": 261, "Empezamos con los cinco dedos.": 262, "El dedo tres pasa por encima del pulgar hasta La.": 263, "¡La escala entera, subiendo!": 264, "Y ahora bajando. El pulgar pasa por debajo hasta Sol.": 265, "Hasta ahora el pulgar vivía en Do. Hoy se muda a Sol.": 266, "Los mismos dedos, otras teclas.": 267, "Baja con calma.": 268, "¿Te suena? Es Panecillos calientes, pero en Sol.": 269, "Lee estos saltos en la casa nueva.": 270, "Empieza en Sol. El pulgar pasa por debajo hasta Do.": 271, "Y sigue. Ojo, el Fa es sostenido.": 272, "¡La escala de Sol entera!": 273, "Bajamos la escala de Sol.": 274, "¿Qué nota es especial en la escala de Sol?": 275, "Do, Mi y Sol suenan muy bien juntas. Son un acorde.": 276, "Tócalo en trocitos. Dedos uno, tres y cinco.": 277, "El mismo acorde, con la izquierda.": 278, "Así acompañaba Mozart: Do, Sol, Mi, Sol.": 279, "Y ahora, con una melodía encima. ¡Qué bonito!": 280, "Tres trucos: mira la clave, busca la primera nota y no te pares si fallas.": 281, "Lee esta música nueva.": 282, "Y esta, con la izquierda.": 283, "La última es más larga. ¡Sin prisa!": 284, "Mano izquierda. Pon el dedo 3 en Mi, el óvalo amarillo. ¡Tócalo!": 285, "Mano derecha. Pon el pulgar en Sol, la estrella verde. ¡Tócalo!": 286, "Toca y espera. Toca y espera.": 216},clips=new Map;let sonando=null;
 const clip=async t=>{let k=VOZ[t];if(t[0]==='@'){const q=quien();if(!q)return null;k='../nom/'+q+'-'+t[1]}if(k==null)return null;if(!clips.has(k))clips.set(k,fetch('voz/'+k+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((y,n)=>audio().decodeAudioData(b,y,n))).catch(()=>{clips.delete(k);return null}));return clips.get(k)};
 async function speak(t){if(!S.voz)return;hush();const id=++nVoz;talking=id;
  if(abre)await Promise.race([abre,new Promise(r=>setTimeout(r,8000))]);
@@ -286,7 +303,7 @@ function hear(){const now=performance.now(),t=now/1000,w=now<deaf;if(w!==wasD){w
  an.getFloatTimeDomainData(buf);const v=rms();nivel=Math.max(v,nivel*.85);
  if(++nTick%4===0)medidor();
  if(v<1e-7){if(++cero>70)revive();return}cero=0;
- // mientras habla Pechiazulina: si suena clara la tecla que toca, se calla y la da por buena
+ // mientras habla Pechiazul: si suena clara la tecla que toca, se calla y la da por buena
  if(w){hist=[];golpe=null;ear=new Ear();if(CAL&&talking&&pide&&now>tonoT&&!onRaw){const V=vec(),r=decide(V,V);if(r?.si&&r.ms.length===1&&r.q>.9){if(++corta>6){corta=0;hush();deaf=0;tG=tU=t;ultF=r.ms[0];idle=0;heard('He oído: '+nom(r.ms[0]));hit(r.ms[0],'mic',t-.2)}}else corta=0}return}corta=0;
  floor=!floor?v:v<floor?floor+(v-floor)*.15:floor*1.0025;
  // golpe nuevo: sube el volumen o aparecen frecuencias nuevas
@@ -312,9 +329,9 @@ function hear(){const now=performance.now(),t=now/1000,w=now<deaf;if(w!==wasD){w
  // sin ajuste inicial: reconoce la nota por su altura
  ear.th=1.4;const m=ear.feed(buf,ac.sampleRate,t,g);if(m!=null){heard('He oído: '+nom(m));idle=0;if(onHear)onHear(m);else{if(expect&&expect.length>1&&expect.some(x=>pc(x)===pc(m)))return hit(0,'chord',t-.08);hit(m,'mic',t-.08)}}}
 function revive(){cero=0;if(rein++>5){heard('No me llega sonido. Pulsa «Escuchar mi piano».');micStop();rein=0;return}if(rein>1)plano=!plano;micStop();micStart()}
-function medidor(){if(!$('papas').hidden||!$('niv').hidden){const d=`Versión 1.0.8. Micrófono: ${ac.state}, ${ac.sampleRate} Hz, nivel ${Math.round(20*Math.log10(nivel+1e-9))} dB, ruido ${Math.round(20*Math.log10(floor+1e-9))} dB${plano?', modo 2':''}, ajuste ${CAL?'hecho':'sin hacer'}`;$('diag').textContent=d}const p=Math.max(0,Math.min(1,(20*Math.log10(nivel+1e-9)+72)/60))*100;$('mic').style.setProperty('--n',p+'%');$('niv').firstElementChild.style.width=p+'%';if(p>25)rein=0}
+function medidor(){if(!$('papas').hidden||!$('niv').hidden){const d=`Versión 1.0.9. Micrófono: ${ac.state}, ${ac.sampleRate} Hz, nivel ${Math.round(20*Math.log10(nivel+1e-9))} dB, ruido ${Math.round(20*Math.log10(floor+1e-9))} dB${plano?', modo 2':''}, ajuste ${CAL?'hecho':'sin hacer'}`;$('diag').textContent=d}const p=Math.max(0,Math.min(1,(20*Math.log10(nivel+1e-9)+72)/60))*100;$('mic').style.setProperty('--n',p+'%');$('niv').firstElementChild.style.width=p+'%';if(p>25)rein=0}
 document.addEventListener('pointerdown',()=>{if(ac&&ac.state!=='running')ac.resume().catch(()=>{})},true);
-function micUI(){$('mic').setAttribute('aria-pressed',micOn);const w=micOn&&performance.now()<deaf;$('mic').style.setProperty('--n','0%');$('mic').lastElementChild.textContent=micOn?(w?'Escucha a Pechiazulina':'Te escucho'):'Escuchar mi piano';$('mic').classList.toggle('pide',S.solo&&!micOn)}
+function micUI(){$('mic').setAttribute('aria-pressed',micOn);const w=micOn&&performance.now()<deaf;$('mic').style.setProperty('--n','0%');$('mic').lastElementChild.textContent=micOn?(w?'Escucha a Pechiazul':'Te escucho'):'Escuchar mi piano';$('mic').classList.toggle('pide',S.solo&&!micOn)}
 const heard=t=>{$('heard').textContent=t};
 $('mic').onclick=async()=>{if(micOn){micStop();S.mic=false;save();heard(S.solo?'Pulsa «Escuchar mi piano» para seguir':'Toca en la pantalla')}else await micStart()};
 document.addEventListener('visibilitychange',()=>{if(document.hidden){hush();if(micOn){micStop();$('play').hidden||heard('Pulsa «Escuchar mi piano» para seguir')}}else{ac&&ac.resume().catch(()=>{});if(S.solo&&!$('play').hidden&&$('fin').hidden)micStart()}});
@@ -339,7 +356,7 @@ let onNote=null;const hit=(m,s,t)=>{vivo();return onNote&&onNote(m,s,t)};
 const same=(a,b,s)=>s==='mic'&&!CAL?pc(a)===pc(b):a===b;
 new ResizeObserver(()=>{draw();SF&&SF.draw()}).observe($('kb'));
 // ---------- pentagrama
-let SF=null;const DIA=[0,0,1,1,2,3,3,4,4,5,5,6],step=m=>(Math.floor(m/12)-1)*7+DIA[pc(m)];
+let SF=null;const DIA=[0,0,1,1,2,3,3,4,4,5,5,6],step=m=>(Math.floor(m/12)-1)*7+DIA[pc(m)]+(BEM&&isB(m)?1:0);
 // eventos: lo que hay que tocar a la vez (una o dos manos)
 function evs(V,act){const g=new Map();V.forEach((v,k)=>{if(act&&!act.includes(k))return;let t=0;v.forEach((n,i)=>{if(n.m==null){t+=n.d;return}const q=t.toFixed(3);if(!g.has(q))g.set(q,{t,ms:[],fs:{},refs:[],d:n.d});const e=g.get(q);e.ms.push(n.m);e.fs[n.m]=n.f;e.refs.push(k+':'+i);t+=n.d})});
  const a=[...g.values()].sort((x,y)=>x.t-y.t);a.forEach((e,i)=>{if(a[i+1])e.d=a[i+1].t-e.t});return a}
@@ -368,14 +385,15 @@ class Staff{constructor(V,o={}){Object.assign(this,{V,o,i:0,st:{}});this.ev=o.ev
     if(isC&&!o.one)g+=`<rect x="${x-20}" y="${Y0-4*s-14}" width="40" height="${4*s+(gr?28:42)}" rx="12" fill="#ffdb70"/>`+five(v,x-20,x+20);
     if(esc){g+=`<circle cx="${x}" cy="${Y0-2*s}" r="15" fill="#e8e3d6"/><text x="${x}" y="${Y0-2*s+8}" text-anchor="middle" font-size="22" font-weight="800" fill="#8c8676">?</text>`;return}
     for(let a=-2;a>=q;a-=2)g+=lin(x-15,Y0-a*s/2,x+15,Y0-a*s/2,1.7,c);for(let a=10;a<=q;a+=2)g+=lin(x-15,Y0-a*s/2,x+15,Y0-a*s/2,1.7,c);
-    if(isB(n.m))g+=`<text x="${x-24}" y="${y+7}" font-size="22" fill="${c}">♯</text>`;
+    if(isB(n.m))g+=`<text x="${x-24}" y="${y+7}" font-size="22" fill="${c}">${BEM?"♭":"♯"}</text>`;
     g+=`<ellipse cx="${x}" cy="${y}" rx="9.400" ry="6.600" transform="rotate(${n.d>=4?0:-18} ${x} ${y})" fill="${hol?'none':c}" stroke="${c}" stroke-width="${hol?3.2:1.4}"/>`;
     const sx=up?x+8.6:x-8.6,sy=up?y-46:y+46;if(n.d<4)g+=lin(sx,y,sx,sy,2.3,c);
     if(n.d<1)for(let a=0;a<(n.d<.5?2:1);a++){const f=sy+(up?1:-1)*a*10;g+=`<path d="M${sx} ${f}q3 ${up?11:-11} 11 ${up?20:-20}" stroke="${c}" stroke-width="2.800" fill="none"/>`}
     if([.75,1.5,3].includes(n.d))g+=`<circle cx="${x+16}" cy="${y-3}" r="2.800" fill="${c}"/>`;
     const fy=v?Y2+30:Math.min(Y1-4*s-8,up?sy-5:99);
     if(n.f&&!o.nof&&(isC||!pv||first||pv.m!==n.m||pv.f!==n.f))g+=`<text x="${x+(v?0:2)}" y="${fy}" text-anchor="middle" font-size="21" font-weight="700" fill="${off?'#aaa49a':isC?c:'#5a5458'}">${n.f}</text>`;
-    if(n.c&&!off)g+=`<text x="${x}" y="${fy-21}" text-anchor="middle" font-size="15" font-weight="700" fill="#1467c9">${n.c==='e'?'Estirar dedo':'A su sitio'}</text>`;
+    if(n.c==='p')g+=`<circle cx="${x}" cy="${up?y+15:y-15}" r="3.400" fill="${c}"/>`;if(n.c==='l'&&ns[i+1]){const nx=this.at.get(+t.toFixed(3));if(nx&&nx[0]===k){const X2=L+nx[1]+8,yb=y0(v)+(v?-4*s-10:16);g+=`<path d="M${x+3} ${yb}Q${(x+X2)/2} ${yb+(v?-13:13)} ${X2-3} ${yb}" stroke="#1467c9" stroke-width="3" fill="none" stroke-linecap="round"/>`}}
+    if((n.c==='e'||n.c==='s')&&!off)g+=`<text x="${x}" y="${fy-21}" text-anchor="middle" font-size="15" font-weight="700" fill="#1467c9">${n.c==='e'?'Estirar dedo':'A su sitio'}</text>`;
     if(o.names)g+=`<text x="${x}" y="${gr?(v?Y2+50:Y1+31):Y1+50}" text-anchor="middle" font-size="15" font-weight="700" fill="${c}">${nom(n.m)}</text>`})});
    out+=`<g transform="translate(0 ${k*LH})">${o.flow?'':head(k)}${g}</g>`});
   const RX=L+Math.min(90,W*.16);this.R=RX;this.L=L;this.W=W;this.H=H;this.LH=LH;
@@ -387,7 +405,7 @@ class Staff{constructor(V,o={}){Object.assign(this,{V,o,i:0,st:{}});this.ev=o.ev
  go(i,ok){if(ok)this.set(this.ev[this.i],ok);this.i=i;this.draw()}}
 // ---------- canciones: nota[/dedo][:duración]
 const LET={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
-const P=s=>s.trim().split(/\s+/).map(k=>{if(k[0]==='r')return{m:null,f:0,d:+k.split(':')[1]};const q=k.match(/^([A-G])(#?)(\d)(?:\/(\d))?(?::([\d.]+))?(?:!([es]))?$/);return{m:12*(+q[3]+1)+LET[q[1]]+(q[2]?1:0),f:+q[4]||0,d:+(q[5]||1),c:q[6]}});
+const P=s=>s.trim().split(/\s+/).map(k=>{if(k[0]==='r')return{m:null,f:0,d:+k.split(':')[1]};const q=k.match(/^([A-G])([#b]?)(\d)(?:\/(\d))?(?::([\d.]+))?(?:!([espl]))?$/);return{m:12*(+q[3]+1)+LET[q[1]]+(q[2]==='#'?1:q[2]?-1:0),f:+q[4]||0,d:+(q[5]||1),c:q[6]}});
 const od='E4/3 E4/3 F4/4 G4/5 G4/5 F4/4 E4/3 D4/2 C4/1 C4/1 D4/2 E4/3 ',jb='E4/3 E4/3 E4/3:2 E4/3 E4/3 E4/3:2 E4/3 G4/5 C4/1:1.5 D4/2:.5 E4/3:4 F4/4 F4/4 F4/4:1.5 F4/4:.5 F4/4 E4/3 E4/3 E4/3:.5 E4/3:.5 ';
 const te1='C4/1 C4/1 G4/5 G4/5 A4/5!e A4/5 G4/5:2!s F4/4 F4/4 E4/3 E4/3 D4/2 D4/2 C4/1:2 ',te2='G4/5 G4/5 F4/4 F4/4 E4/3 E4/3 D4/2:2 ',ti1='C3/5:4 F3/2:2 C3/5:2 F3/2:2 C3/5:2 G3/1:2 C3/5:2 ',ti2='C3/5:2 F3/2:2 C3/5:2 G3/1:2 ';
 // acompañamiento: una letra por compás
@@ -420,7 +438,7 @@ const N=s=>P(s);
 const BRAVO=['¡Genial!','¡Muy bien!','¡Bravo!','¡Eso es!'];
 const LES=[
 {id:'c0',t:'Las teclas negras',s:'Parejas y tríos',st:[
- {say:'¡Hola! Soy Pechiazulina. Vamos a conocer tu piano.'},
+ {say:'¡Hola! Soy Pechiazul. Vamos a conocer tu piano.'},
  {any:[49,51,61,63,73,75],say:'Las teclas negras van en grupos. Toca todas las parejas de dos.'},
  {any:[54,56,58,66,68,70,78,80,82],say:'¡Muy bien! Ahora toca los grupos de tres.'}]},
 {id:'c1',t:'La casa del Do',s:'Encuentra todos los Do',st:[
@@ -433,6 +451,12 @@ const LES=[
  {seq:'C3',staff:0,say:'Toca el óvalo rojo. Es un Do grave.'},
  {seq:'C4',staff:0,say:'Toca la estrella roja. Es el Do del centro.'},
  {seq:'C5',staff:0,say:'Toca la luna roja. ¡También es Do!'}]},
+{id:'p1',t:'¿Grave o agudo?',s:'Escucha con atención',st:[
+ {say:'Cierra los ojos y escucha. A la izquierda, grave. A la derecha, agudo.'},
+ {oye:[84,79,84],q:'¿Cómo suena esto?',op:['Grave, como un oso','Agudo, como un pájaro'],ok:1},
+ {oye:[48,53,48],q:'¿Y esto cómo suena?',op:['Grave, como un oso','Agudo, como un pájaro'],ok:0},
+ {oye:[60,72],q:'¿El sonido sube o baja?',op:['Sube','Baja'],ok:0},
+ {any:[48,60,72,84],say:'Toca todos los Do, del más grave al más agudo.'}]},
 {id:'n1',t:'Sentarse como una pianista',s:'Espalda, brazos y dedos',st:[
  {say:'Siéntate en el centro del piano, con los pies apoyados.'},
  {say:'Espalda recta y hombros sueltos, como si durmieran.'},
@@ -457,6 +481,13 @@ const LES=[
  {hand:[4,5],seq:'F4/4 G4/5 F4/4 G4/5',say:'El dedo cuatro toca Fa. El cinco toca Sol.'},
  {seq:'C4/1 D4/2 E4/3 F4/4 G4/5',say:'Un dedo para cada tecla. ¡Sube la escalera!'},
  {seq:'G4/5 F4/4 E4/3 D4/2 C4/1',say:'Y ahora baja. Dedos redonditos, como con una pelota.'}]},
+{id:'p2',t:'Gimnasia de dedos',s:'Cada dedo trabaja solo',st:[
+ {hand:[1,2,3,4,5],say:'Apoya los cinco dedos en sus teclas. Solo se mueve el que toca.'},
+ {seq:'C4/1 D4/2 C4/1 D4/2 C4/1 D4/2 C4/1:2',say:'Uno y dos, como si caminaran.'},
+ {seq:'D4/2 E4/3 D4/2 E4/3 D4/2 E4/3 D4/2:2',say:'Ahora, el dos y el tres.'},
+ {seq:'E4/3 F4/4 E4/3 F4/4 E4/3 F4/4 E4/3:2',say:'El tres y el cuatro. ¡Este cuesta más!'},
+ {seq:'F4/4 G4/5 F4/4 G4/5 F4/4 G4/5 F4/4:2',say:'El cuatro y el cinco. Despacio, sin apretar.'},
+ {q:'Si un dedo no toca, ¿qué hace?',op:['Se levanta mucho','Descansa sobre su tecla'],ok:1}]},
 {id:'c5',t:'Así es una partitura',s:'Derecha arriba, izquierda abajo',st:[
  {staff:'C4/1 D4/2 E4/3 F4/4',i:'C3/5:4',say:'La música se lee como un cuento, hacia la derecha.'},
  {staff:'C4/1 E4/3 G4/5 E4/3',say:'Esta es la clave de Sol. Aquí toca la mano derecha.'},
@@ -474,6 +505,13 @@ const LES=[
  {staff:'C4 D4 E4',names:1,say:'El Re cuelga debajo. El Mi está en la primera línea.'},
  {read:'C4 D4 E4 D4 C4',say:'Mira las notas y tócalas. Sin luces.'},
  {read:'E4 C4 D4 E4 C4',say:'¡Otra vez! Fíjate bien.'}]},
+{id:'p5',t:'¿Cómo se llama?',s:'Do, Re y Mi por su nombre',st:[
+ {staff:'C4 D4 E4',names:1,say:'Repasamos. Do con su rayita, Re colgando y Mi en la primera línea.'},
+ {q:'¿Cómo se llama esta nota?',staff:'E4',op:['Do','Re','Mi'],ok:2},
+ {q:'¿Y cómo se llama esta?',staff:'C4',op:['Do','Re','Mi'],ok:0},
+ {q:'¿Cuál es esta nota?',staff:'D4',op:['Do','Re','Mi'],ok:1},
+ {read:'D4 C4 E4 D4 C4',say:'Di el nombre en voz alta mientras tocas.'},
+ {read:'C4 E4 D4 D4 C4 E4',say:'Una más. Primero mira, luego toca.'}]},
 {id:'c7',t:'Leer Fa y Sol',s:'El truco de la clave',st:[
  {staff:'G4',names:1,say:'La clave de Sol se enrosca en la segunda línea. ¡Ahí vive el Sol!'},
  {staff:'F4 G4',names:1,say:'El Fa va en el espacio de debajo.'},
@@ -492,6 +530,12 @@ const LES=[
  {read:'C4 G4 C4 F4 C4',say:'Cuidado, hay saltos grandes.'},
  {mem:'C4/1 E4/3 G4/5',say:'Mira esta pista. ¡Se va a esconder!'},
  {read:'E4 D4 C4 D4 E4 E4 E4',say:'Lee esta canción. ¿Te suena?'}]},
+{id:'p4',t:'Leo mi primera canción',s:'Todos los patitos',st:[
+ {read:'C4/1 D4/2 E4/3 F4/4 G4/5:2 G4/5:2',say:'Lee este trozo. Va subiendo por la escalera.'},
+ {read:'F4/4 F4/4 F4/4 F4/4 E4/3:2 E4/3:2',say:'Aquí las notas se repiten.'},
+ {read:'D4/2 D4/2 D4/2 D4/2 C4/1:4',say:'Y así termina.'},
+ {read:'F4/4 F4/4 F4/4 F4/4 E4/3:2 E4/3:2 D4/2 D4/2 D4/2 D4/2 C4/1:4',say:'Junta los dos últimos trozos.'},
+ {q:'¿Qué hacían las notas al principio?',op:['Subían','Bajaban'],ok:0}]},
 {id:'c8',t:'Notas cortas y largas',s:'Negra, blanca y redonda',st:[
  {staff:'C4 C4 C4 C4',say:'La nota negra dura un paso.'},
  {beat:'C4/1 C4/1 C4/1 C4/1 C4/1 C4/1 C4/1 C4/1',say:'Toca Do cuando la nota llegue a la línea roja.'},
@@ -501,14 +545,29 @@ const LES=[
  {staff:'C4 C4 C4 C4 C4 C4 C4 C4',say:'Las rayas verticales separan los compases. En cada uno contamos hasta cuatro.'},
  {q:'¿Cuántos pasos hay en cada compás?',staff:'C4 D4 E4 F4 G4 F4 E4 D4',op:['Dos','Tres','Cuatro'],ok:2},
  {beat:'C4/1 D4/2 E4/3 F4/4 G4/5:2 G4/5:2',say:'Cuenta en voz alta: uno, dos, tres, cuatro.'}]},
+{id:'p6',t:'El silencio',s:'Callar también es música',st:[
+ {staff:'C4 r:1 C4 r:1',say:'Este dibujo es un silencio. Dura un paso y no se toca nada.'},
+ {q:'¿Qué hago cuando veo un silencio?',staff:'C4 r:1 C4 r:1',op:['Toco fuerte','Levanto el dedo y espero'],ok:1},
+ {beat:'C4/1 r:1 C4/1 r:1 D4/2 r:1 C4/1 r:1',say:'Toca y espera. Toca y espera.'},
+ {beat:'C4/1 D4/2 E4/3 r:1 E4/3 D4/2 C4/1 r:1',say:'Tres notas y un silencio. ¡No te adelantes!'}]},
 {id:'n7',t:'El vals',s:'Contar hasta tres',st:[
  {staff:'C4/1 E4/3 G4/5 C4/1:3',met:3,say:'Aquí contamos hasta tres. La blanca con puntito dura tres pasos.'},
  {q:'¿Cuánto dura la blanca con puntito?',staff:'C4:3',met:3,op:['Un paso','Dos pasos','Tres pasos'],ok:2},
  {beat:'C4/1 E4/3 E4/3 D4/2 F4/4 F4/4 C4/1 E4/3 E4/3 C4/1:3',met:3,say:'¡Baila con los dedos! Uno, dos, tres.'}]},
+{id:'p7',t:'La marcha',s:'Contar hasta dos',st:[
+ {staff:'C4/1 E4/3 G4/5 E4/3',met:2,say:'En esta música contamos hasta dos, como los pasos: izquierda, derecha.'},
+ {beat:'C4/1 E4/3 G4/5 E4/3 C4/1 E4/3 G4/5:2',met:2,say:'¡Marchamos! Uno, dos. Uno, dos.'},
+ {q:'El vals se cuenta hasta tres. ¿Y la marcha?',op:['Hasta dos','Hasta cuatro','Hasta diez'],ok:0},
+ {beat:'G4/5 G4/5 E4/3 E4/3 D4/2 D4/2 C4/1:2',met:2,say:'Otra marcha, ahora bajando.'}]},
 {id:'n8',t:'Las corcheas',s:'Dos notas en un paso',st:[
  {staff:'C4 C4:.5 C4:.5 C4 C4',say:'La corchea lleva una banderita. Dos corcheas caben en un paso.'},
  {q:'¿Cuál es más rápida?',op:['La negra','La corchea','La blanca'],ok:1},
  {beat:'C4/1 C4/1:.5 C4/1:.5 C4/1:2 C4/1 C4/1:.5 C4/1:.5 C4/1:2',say:'Camina, corre, camina.'}]},
+{id:'p8',t:'Ritmos mezclados',s:'Repaso de ritmo',st:[
+ {q:'¿Qué nota dura cuatro pasos?',op:['La negra','La blanca','La redonda'],ok:2},
+ {beat:'C4/1:2 D4/2 E4/3 F4/4:2 G4/5:2',say:'Blancas y negras mezcladas.'},
+ {beat:'C4/1 E4/3 E4/3:.5 F4/4:.5 G4/5 G4/5:2 C4/1:2',say:'Cuidado con las dos corcheas del medio.'},
+ {beat:'G4/5 E4/3 E4/3 r:1 F4/4 D4/2 D4/2 r:1',say:'Con silencios. ¡Escucha el hueco!'}]},
 {id:'c9',t:'La mano izquierda',s:'El meñique empieza',st:[
  {hand:[5,4,3,2,1],left:1,seq:'C3/5 D3/4 E3/3 F3/2 G3/1',bass:1,say:'Mano izquierda. El meñique va en el óvalo rojo.'},
  {seq:'G3/1 F3/2 E3/3 D3/4 C3/5',bass:1,say:'Baja hasta el meñique.'},
@@ -518,6 +577,18 @@ const LES=[
  {staff:'C3 F3 G3',bass:1,names:1,say:'El Do está en un espacio, más abajo. El Sol, encima del Fa.'},
  {read:'F3 C3 F3 C3',bass:1,say:'Lee y toca con la izquierda.'},
  {read:'C3 G3 F3 G3 C3',bass:1,say:'¡Ahora las tres notas!'}]},
+{id:'p10',t:'Gimnasia para la izquierda',s:'Los dedos más dormilones',st:[
+ {hand:[5,4,3,2,1],left:1,say:'La izquierda necesita más práctica. ¡Vamos a despertarla!'},
+ {seq:'C3/5 D3/4 C3/5 D3/4 C3/5 D3/4 C3/5:2',bass:1,say:'El cinco y el cuatro, muy despacio.'},
+ {seq:'D3/4 E3/3 D3/4 E3/3 D3/4 E3/3 D3/4:2',bass:1,say:'El cuatro y el tres.'},
+ {seq:'E3/3 F3/2 G3/1 F3/2 E3/3 F3/2 G3/1:2',bass:1,say:'Tres, dos, uno. ¡Estos corren más!'},
+ {seq:'C3/5 E3/3 D3/4 F3/2 E3/3 G3/1 C3/5:2',bass:1,say:'Con saltitos.'}]},
+{id:'p9',t:'Re y Mi en clave de Fa',s:'Completa la mano izquierda',st:[
+ {staff:'C3 D3 E3 F3 G3',bass:1,names:1,say:'Entre el Do y el Fa viven el Re y el Mi.'},
+ {q:'El Re está en la línea del medio. ¿Cuál es esta?',staff:'D3',bass:1,op:['Do','Re','Fa'],ok:1},
+ {q:'¿Y esta, en clave de Fa?',staff:'E3',bass:1,op:['Mi','Fa','Sol'],ok:0},
+ {read:'C3 D3 E3 D3 C3',bass:1,say:'Lee con la izquierda, paso a paso.'},
+ {read:'E3 F3 G3 F3 D3 C3',bass:1,say:'Ahora, las cinco notas.'}]},
 {id:'n9',t:'La izquierda canta',s:'Dedos fuertes y con ritmo',st:[
  {seq:'C3/5 D3/4 E3/3 F3/2 G3/1 F3/2 E3/3 D3/4 C3/5',bass:1,say:'Sube y baja la escalera con la izquierda.'},
  {seq:'E3/3 D3/4 C3/5:2 E3/3 D3/4 C3/5:2',bass:1,say:'¿Reconoces la canción? Ahora la toca la izquierda.'},
@@ -527,6 +598,11 @@ const LES=[
  {q:'¿Y esto?',staff:'C3 F3 G3',bass:1,op:['Con la derecha','Con la izquierda'],ok:1},
  {read:'E4 G4 F4 D4 C4',say:'Lee y toca con la derecha.'},
  {read:'G3 F3 C3 G3 C3',bass:1,say:'Lee y toca con la izquierda.'}]},
+{id:'p11',t:'Una canción para la izquierda',s:'Himno a la alegría',st:[
+ {seq:'E3/3 E3/3 F3/2 G3/1',bass:1,say:'La izquierda también puede cantar.'},
+ {seq:'G3/1 F3/2 E3/3 D3/4',bass:1,say:'Ahora baja.'},
+ {seq:'C3/5 C3/5 D3/4 E3/3 D3/4:1.5 C3/5:.5 C3/5:2',bass:1,say:'Y el final.'},
+ {seq:'E3/3 E3/3 F3/2 G3/1 G3/1 F3/2 E3/3 D3/4 C3/5 C3/5 D3/4 E3/3 D3/4:1.5 C3/5:.5 C3/5:2',bass:1,say:'¡Toda seguida! Que suene como una voz.'}]},
 {id:'c11',t:'¿Dónde pongo las manos?',s:'La primera nota te lo dice',st:[
  {say:'Mira la primera nota y el número del dedo. ¡Así sabes dónde va la mano!'},
  {hand:[1,5],say:'Cinco dedos, cinco teclas seguidas. Cada dedo cuida la suya.'},
@@ -542,12 +618,22 @@ const LES=[
  {seq:'C4/1 E4/3 G4/5:2',say:'La derecha pregunta.'},
  {seq:'G3/1 F3/2 C3/5:2',bass:1,say:'La izquierda contesta.'},
  {seq:'E4/3 D4/2 C4/1:2',i:'r:2 C3/5:2',say:'Empieza la derecha y al final entran juntas.'}]},
+{id:'p12',t:'Manos en espejo',s:'Los dos pulgares a la vez',st:[
+ {say:'Junta los pulgares. Si una mano se abre, la otra también. ¡Como un espejo!'},
+ {seq:'C4/1:2 D4/2:2 C4/1:2',i:'G3/1:2 F3/2:2 G3/1:2',say:'Pulgar con pulgar, dos con dos.'},
+ {seq:'C4/1:2 D4/2:2 E4/3:2 F4/4:2 G4/5:4',i:'G3/1:2 F3/2:2 E3/3:2 D3/4:2 C3/5:4',say:'Las manos se separan, dedo a dedo.'},
+ {seq:'G4/5:2 F4/4:2 E4/3:2 D4/2:2 C4/1:4',i:'C3/5:2 D3/4:2 E3/3:2 F3/2:2 G3/1:4',say:'Y vuelven a encontrarse.'}]},
 {id:'c13',t:'Las dos manos juntas',s:'Derecha e izquierda a la vez',st:[
  {pos:['C4/1','C3/5']},
  {seq:'C4/1:4 C4/1:4',i:'C3/5:4 C3/5:4',say:'Pulgar derecho y meñique izquierdo. ¡Los dos a la vez!'},
  {seq:'C4/1 C4/1 G4/5 G4/5',i:'C3/5:4',say:'La izquierda toca una vez y aguanta. La derecha sigue.'},
  {seq:'F4/4 F4/4 E4/3 E4/3',i:'F3/2:2 C3/5:2',say:'La izquierda usa el dos y el cinco. Despacito.'},
  {seq:'D4/2 D4/2 C4/1:2',i:'G3/1:2 C3/5:2',say:'Ahora el pulgar izquierdo toca Sol.'}]},
+{id:'p13',t:'La izquierda acompaña',s:'Una canta y la otra ayuda',st:[
+ {seq:'C3/5:2 G3/1:2 C3/5:2 G3/1:2',bass:1,say:'La izquierda se balancea: Do, Sol, Do, Sol.'},
+ {seq:'E4/3 D4/2 C4/1 D4/2 E4/3 E4/3 E4/3:2',say:'La derecha canta.'},
+ {seq:'E4/3 D4/2 C4/1 D4/2 E4/3 E4/3 E4/3:2',i:'C3/5:2 G3/1:2 C3/5:2 G3/1:2',say:'Juntas. La izquierda, más suave.'},
+ {q:'¿Qué mano debe sonar un poco más?',op:['La que canta','La que acompaña'],ok:0}]},
 {id:'c14',t:'Estrellita, trocito a trocito',s:'Primero una mano, luego las dos',st:[
  {seq:te1,say:'Primer trozo, con la mano derecha.'},
  {seq:ti1,bass:1,say:'El mismo trozo, con la izquierda.'},
@@ -558,25 +644,71 @@ const LES=[
  {seq:'C3/5:4 G3/1:4',bass:1,say:'La izquierda solo tiene dos notas largas.'},
  {seq:'E4/3 E4/3 F4/4 G4/5 G4/5 F4/4 E4/3 D4/2',i:'C3/5:4 G3/1:4',say:'¡Juntas! Despacio y sin miedo.'},
  {seq:'C4/1 C4/1 D4/2 E4/3 D4/2:1.5 C4/1:.5 C4/1:2',i:'C3/5:4 G3/1:2 C3/5:2',say:'Y este es el final de la canción.'}]},
-{id:'c15',t:'La, Si y otro Do',s:'La escala entera',st:[
- {staff:'G4 A4 B4 C5',names:1,say:'Después del Sol vienen La, Si y Do.'},
- {hand:[1],seq:'C4/1 D4/2 E4/3 F4/1 G4/2 A4/3 B4/4 C5/5',say:'Do, Re, Mi. El pulgar pasa por debajo hasta Fa. ¡Y sigue!'},
- {seq:'C5/5 B4/4 A4/3 G4/2 F4/1 E4/3 D4/2 C4/1',say:'Baja despacito. El dedo tres pasa por encima.'}]},
-{id:'n13',t:'El sostenido',s:'Las negras también tienen nombre',st:[
- {staff:'F4 F#4',say:'Este dibujo es un sostenido. Quiere decir: toca la tecla de al lado, a la derecha.'},
- {seq:'F4/2 F#4/3 G4/4',say:'Fa, Fa sostenido, Sol.'},
- {q:'¿Dónde está el Fa sostenido?',op:['En una tecla blanca','En una tecla negra'],ok:1},
- {seq:'E5/5 D#5/4 E5/5 D#5/4 E5/5',say:'¡Así empieza Para Elisa!'}]},
+{id:'p14',t:'María a dos manos',s:'Una canción entera',st:[
+ {seq:'E4/3 D4/2 C4/1 D4/2 E4/3 E4/3 E4/3:2',i:'C3/5:4 C3/5:4',say:'Primer trozo, con las dos manos.'},
+ {seq:'D4/2 D4/2 D4/2:2 E4/3 G4/5 G4/5:2',i:'G3/1:4 C3/5:4',say:'La izquierda cambia a Sol y vuelve a Do.'},
+ {seq:'E4/3 D4/2 C4/1 D4/2 E4/3 E4/3 E4/3 E4/3',i:'C3/5:4 C3/5:4',say:'Este ya lo conoces.'},
+ {seq:'D4/2 D4/2 E4/3 D4/2 C4/1:4',i:'G3/1:4 C3/5:4',say:'¡Y el final!'}]},
 {id:'n14',t:'Fuerte y suave',s:'La música tiene volumen',st:[
  {say:'La letra pe quiere decir piano: suave, como un ratón.'},
  {seq:'C4/1 D4/2 E4/3 F4/4 G4/5',say:'Sube suave, de puntillas.'},
  {say:'La letra efe quiere decir forte: fuerte, como un elefante.'},
  {seq:'G4/5 F4/4 E4/3 D4/2 C4/1',say:'Baja con pasos de elefante.'},
  {q:'¿Qué quiere decir forte?',op:['Suave','Fuerte','Rápido'],ok:1}]},
+{id:'p15',t:'Ligado y picado',s:'Dos maneras de tocar',st:[
+ {staff:'C4/1!l D4/2!l E4/3!l F4/4!l G4/5',say:'Esta curva es una ligadura. Los dedos se dan la mano, sin huecos.'},
+ {seq:'C4/1!l D4/2!l E4/3!l F4/4!l G4/5',say:'Toca ligado, como un tobogán.'},
+ {staff:'C4/1!p D4/2!p E4/3!p F4/4!p G4/5!p',say:'Estos puntitos son el picado. Notas cortitas, que saltan.'},
+ {seq:'G4/5!p F4/4!p E4/3!p D4/2!p C4/1!p',say:'Toca picado, como gotas de lluvia.'},
+ {q:'¿Cómo se toca esto?',staff:'C4!p E4!p G4!p',op:['Ligado','Picado'],ok:1},
+ {q:'¿Y esto cómo se toca?',staff:'C4!l D4!l E4',op:['Ligado','Picado'],ok:0}]},
+{id:'n13',t:'El sostenido',s:'Las negras también tienen nombre',st:[
+ {staff:'F4 F#4',say:'Este dibujo es un sostenido. Quiere decir: toca la tecla de al lado, a la derecha.'},
+ {seq:'F4/2 F#4/3 G4/4',say:'Fa, Fa sostenido, Sol.'},
+ {q:'¿Dónde está el Fa sostenido?',op:['En una tecla blanca','En una tecla negra'],ok:1},
+ {seq:'E5/5 D#5/4 E5/5 D#5/4 E5/5',say:'¡Así empieza Para Elisa!'}]},
+{id:'p16',bem:1,t:'El bemol',s:'El hermano del sostenido',st:[
+ {staff:'B4 Bb4',say:'Esta especie de be pequeña es un bemol. Toca la tecla de al lado, a la izquierda.'},
+ {seq:'A4/1 Bb4/2 C5/3 Bb4/2 A4/1',say:'La, Si bemol, Do.'},
+ {q:'El sostenido va a la derecha. ¿Y el bemol?',op:['A la derecha','A la izquierda'],ok:1},
+ {seq:'F4/1 G4/2 A4/3 Bb4/4 C5/5',say:'Cinco notas con un bemol. Pulgar en Fa.'}]},
+{id:'c15',t:'La, Si y otro Do',s:'La escala entera',st:[
+ {staff:'G4 A4 B4 C5',names:1,say:'Después del Sol vienen La, Si y Do.'},
+ {hand:[1],seq:'C4/1 D4/2 E4/3 F4/1 G4/2 A4/3 B4/4 C5/5',say:'Do, Re, Mi. El pulgar pasa por debajo hasta Fa. ¡Y sigue!'},
+ {seq:'C5/5 B4/4 A4/3 G4/2 F4/1 E4/3 D4/2 C4/1',say:'Baja despacito. El dedo tres pasa por encima.'}]},
+{id:'p20',t:'La escala con la izquierda',s:'El tres cruza por encima',st:[
+ {seq:'C3/5 D3/4 E3/3 F3/2 G3/1',bass:1,say:'Empezamos con los cinco dedos.'},
+ {seq:'G3/1 A3/3 B3/2 C4/1',bass:1,say:'El dedo tres pasa por encima del pulgar hasta La.'},
+ {seq:'C3/5 D3/4 E3/3 F3/2 G3/1 A3/3 B3/2 C4/1',bass:1,say:'¡La escala entera, subiendo!'},
+ {seq:'C4/1 B3/2 A3/3 G3/1 F3/2 E3/3 D3/4 C3/5',bass:1,say:'Y ahora bajando. El pulgar pasa por debajo hasta Sol.'}]},
 {id:'n15',t:'Tocar de memoria',s:'La música se queda en ti',st:[
  {mem:'C4/1 D4/2 E4/3 C4/1',say:'Mira, canta por dentro y toca sin partitura.'},
  {mem:'E4/3 F4/4 G4/5:2 E4/3 F4/4 G4/5:2',say:'Ahora un poco más larga.'},
  {mem:'C4/1 C4/1 G4/5 G4/5 A4/5 A4/5 G4/5:2',say:'¡Esta la conoces muy bien!'}]},
+{id:'p17',t:'Una casa nueva: Sol',s:'La mano cambia de sitio',st:[
+ {say:'Hasta ahora el pulgar vivía en Do. Hoy se muda a Sol.'},
+ {pos:['G4/1']},
+ {seq:'G4/1 A4/2 B4/3 C5/4 D5/5',say:'Los mismos dedos, otras teclas.'},
+ {seq:'D5/5 C5/4 B4/3 A4/2 G4/1:2',say:'Baja con calma.'},
+ {seq:'B4/3 A4/2 G4/1:2 B4/3 A4/2 G4/1:2',say:'¿Te suena? Es Panecillos calientes, pero en Sol.'},
+ {read:'G4/1 B4/3 D5/5 B4/3 G4/1',say:'Lee estos saltos en la casa nueva.'}]},
+{id:'p19',t:'La escala de Sol',s:'Con su Fa sostenido',st:[
+ {seq:'G4/1 A4/2 B4/3 C5/1',say:'Empieza en Sol. El pulgar pasa por debajo hasta Do.'},
+ {seq:'C5/1 D5/2 E5/3 F#5/4 G5/5',say:'Y sigue. Ojo, el Fa es sostenido.'},
+ {seq:'G4/1 A4/2 B4/3 C5/1 D5/2 E5/3 F#5/4 G5/5',say:'¡La escala de Sol entera!'},
+ {seq:'G5/5 F#5/4 E5/3 D5/2 C5/1 B4/3 A4/2 G4/1',say:'Bajamos la escala de Sol.'},
+ {q:'¿Qué nota es especial en la escala de Sol?',op:['Fa sostenido','Do','La'],ok:0}]},
+{id:'p18',t:'Acordes en trocitos',s:'Tres notas que son amigas',st:[
+ {staff:'C4/1 E4/3 G4/5',names:1,say:'Do, Mi y Sol suenan muy bien juntas. Son un acorde.'},
+ {seq:'C4/1 E4/3 G4/5 E4/3 C4/1:2',say:'Tócalo en trocitos. Dedos uno, tres y cinco.'},
+ {seq:'C3/5 E3/3 G3/1 E3/3 C3/5:2',bass:1,say:'El mismo acorde, con la izquierda.'},
+ {seq:'C3/5 G3/1 E3/3 G3/1 C3/5 G3/1 E3/3 G3/1',bass:1,say:'Así acompañaba Mozart: Do, Sol, Mi, Sol.'},
+ {seq:'E4/3:2 G4/5:2 E4/3:2 C4/1:2',i:'C3/5 G3/1 E3/3 G3/1 C3/5 G3/1 E3/3 G3/1',say:'Y ahora, con una melodía encima. ¡Qué bonito!'}]},
+{id:'p21',t:'Leer a primera vista',s:'Música que no has visto nunca',st:[
+ {say:'Tres trucos: mira la clave, busca la primera nota y no te pares si fallas.'},
+ {read:'E4/3 F4/4 G4/5 E4/3 D4/2 E4/3 C4/1:2',say:'Lee esta música nueva.'},
+ {read:'C3/5 E3/3 G3/1 F3/2 E3/3 D3/4 C3/5:2',bass:1,say:'Y esta, con la izquierda.'},
+ {read:'G4/5 E4/3 F4/4 D4/2 E4/3 C4/1 D4/2:2 C4/1:4',say:'La última es más larga. ¡Sin prisa!'}]},
 {id:'c16',t:'Pequeña pianista',s:'Repaso de todo',st:[
  {pos:['E4/3','C3/5'],quiz:1},
  {read:'C4 E4 G4 F4 D4',say:'Lee estas notas.'},
@@ -584,15 +716,15 @@ const LES=[
  {beat:'C4/1 D4/2 E4/3:2 E4/3 D4/2 C4/1:2',say:'Con ritmo.'},
  {read:'E4 E4 F4 G4 G4 F4 E4 D4',say:'¿Reconoces esta canción? Tócala.'}]}
 ];
-const NVL=[['Conozco mi piano', 7], ['Leo música', 6], ['Llevo el ritmo', 4], ['La mano izquierda', 4], ['Dos manos', 6], ['Sigo creciendo', 5]];
+const NVL=[['Conozco mi piano', 9], ['Leo música', 8], ['Llevo el ritmo', 7], ['La mano izquierda', 7], ['Dos manos', 9], ['Sigo creciendo', 7], ['Nivel conservatorio', 5]];
 // ---------- navegación
 let back='home',idle=0;
 function show(id){run++;hush();onNote=null;onHear=null;toca=null;expect=null;if(id!=='play'&&micOn)luego();onRaw=null;pide=null;for(const s of document.querySelectorAll('.scr'))s.hidden=s.id!==id;$('fin').hidden=true;if(id==='home')home()}
-function home(){$('hi').textContent=S.name?'El piano de '+S.name:'Mi piano mágico';const tot=Object.values(S.stars).reduce((a,b)=>a+b,0);$('stars').innerHTML=STAR(1)+tot;$('stars').setAttribute('aria-label',tot+' estrellas. Ver premios');{const r=racha();$('hoyT').textContent=S.hoy===day()?'¡Repaso de hoy hecho!':'Repaso de diez minutos';$('hoyR').textContent=r>1?r+' días seguidos':'El rato de hoy'}
+function home(){$('uBtn').innerHTML=ave(U.act);$('hi').textContent=S.name?'El piano de '+S.name:'Mi piano mágico';const tot=Object.values(S.stars).reduce((a,b)=>a+b,0);$('stars').innerHTML=STAR(1)+tot;$('stars').setAttribute('aria-label',tot+' estrellas. Ver premios');{const r=racha();$('hoyT').textContent=S.hoy===day()?'¡Repaso de hoy hecho!':'Repaso de diez minutos';$('hoyR').textContent=r>1?r+' días seguidos':'El rato de hoy'}
  const i=LES.findIndex(l=>!S.stars[l.id]),b=$('next');const l=i<0?null:LES[i];
  b.innerHTML=`<span>${l?'Tu próxima clase':'¡Clases terminadas!'}<b>${l?l.t:'A por las canciones'}</b></span><svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="23" fill="#e2352b"/><path d="m18 13 16 10-16 10Z" fill="#fff"/></svg>`;
  b.onclick=()=>l?antes(()=>lesson(i))():list('canciones')}
-const GAMES=[{id:'g1',t:'¿Dónde vive?',s:'Pechiazulina dice una nota y tú la buscas',c:'#d92d24',f:caza},{id:'g2',t:'Lee la nota',s:'Mira el pentagrama y toca',c:'#1467c9',f:lee},{id:'g3',t:'El eco',s:'Escucha y repite la música',c:'#138a4e',f:eco},{id:'g4',t:'Coloca las manos',s:'Mira la nota y busca el sitio de tu mano',c:'#8a3fa8',f:manos},{id:'g5',t:'Carrera de notas',s:'¿Cuántas lees en un minuto?',c:'#d9660b',f:carrera},{id:'g6',t:'¿Sube o baja?',s:'Escucha con atención y adivina',c:'#c95f86',f:subeBaja},{id:'g7',t:'Notas escondidas',s:'Mira, recuerda y toca',c:'#1f66b8',f:escondidas}];
+const GAMES=[{id:'g1',t:'¿Dónde vive?',s:'Pechiazul dice una nota y tú la buscas',c:'#d92d24',f:caza},{id:'g2',t:'Lee la nota',s:'Mira el pentagrama y toca',c:'#1467c9',f:lee},{id:'g3',t:'El eco',s:'Escucha y repite la música',c:'#138a4e',f:eco},{id:'g4',t:'Coloca las manos',s:'Mira la nota y busca el sitio de tu mano',c:'#8a3fa8',f:manos},{id:'g5',t:'Carrera de notas',s:'¿Cuántas lees en un minuto?',c:'#d9660b',f:carrera},{id:'g6',t:'¿Sube o baja?',s:'Escucha con atención y adivina',c:'#c95f86',f:subeBaja},{id:'g7',t:'Notas escondidas',s:'Mira, recuerda y toca',c:'#1f66b8',f:escondidas}];
 function list(k){show('list');back='list:'+k;$('lt').textContent={clases:'Clases',canciones:'Canciones',juegos:'Juegos'}[k];
  const D=k==='clases'?LES.map((l,i)=>({t:l.t,s:l.s,c:COL[[0,2,4,5,7,9,11][i%7]],n:i+1,st:S.stars[l.id],f:()=>lesson(i)})):k==='canciones'?SONGS.map(s=>({t:s.t,s:(s.cole?'Para empezar con dos manos. ':'')+NIV[s.l],c:NC[s.l],n:'♪',st:S.stars['s'+s.id],f:()=>song(s)})):GAMES.map((g,i)=>({...g,n:i+1,st:S.stars[g.id]}));
  let sum=0;const cab=k==='clases'?new Map(NVL.map(([t,n],q)=>{const a=sum;sum+=n;return[a,[t,q+1,LES.slice(a,a+n).filter(l=>S.stars[l.id]).length,n]]})):new Map;
@@ -604,7 +736,7 @@ document.querySelectorAll('[data-home]').forEach(b=>b.onclick=()=>show('home'));
 $('bBack').onclick=()=>goBack();const goBack=()=>back==='home'?show('home'):list(back.split(':')[1]);
 $('rep').onclick=()=>{speak(last)};
 function clear(){SF=null;marks={};$('staff').hidden=$('big').hidden=true;$('hand').setAttribute('hidden','');$('acts').innerHTML='';$('niv').hidden=true;dedos();pista=null;tiempo=false;onNote=null;expect=null;pide=null;onRaw=null}
-function open(t){show('play');clear();labels=draws=true;$('pt').textContent=t;prog(0);micUI();heard(micOn?'Te escucho':'');draw();
+function open(t){BEM=false;show('play');clear();labels=draws=true;$('pt').textContent=t;prog(0);micUI();heard(micOn?'Te escucho':'');draw();
  try{navigator.wakeLock?.request('screen').catch(()=>{})}catch(e){}$('play').classList.toggle('solo',S.solo);if((S.mic||S.solo)&&!micOn)micStart();return run}
 const prog=p=>{$('prog').firstElementChild.style.width=p*100+'%'};
 const acts=a=>{$('acts').innerHTML=a.map((b,i)=>`<button class="btn ${b[2]||''}" data-i="${i}">${b[0]}</button>`).join('');$('acts').onclick=e=>{const b=e.target.closest('[data-i]');if(b)a[b.dataset.i][1]()}};
@@ -658,22 +790,29 @@ function hand(f,left){const e=$('hand');e.innerHTML=manoSVG(f,left);e.removeAttr
 // manitas junto a la frase: qué dedo toca ahora
 function dedos(l,r){for(const[id,f,z]of[['mI',l,1],['mD',r,0]]){const e=$(id);if(f==null)e.setAttribute('hidden','');else{e.innerHTML=manoSVG(f?[f]:[],z);e.removeAttribute('hidden')}}}
 // ---------- actividades
-async function lesson(i){const L=LES[i];precarga(L.st.map(s=>s.say||s.q));precarga(BRAVO);back='list:clases';const me=open(L.t);let err=0,tot=0;
- let veces=0,puesta=i<7||L.st.some(s=>s.pos);
+async function lesson(i){const L=LES[i];precarga(L.st.map(s=>s.say||s.q));precarga(BRAVO);back='list:clases';const me=open(L.t);BEM=!!L.bem;let err=0,tot=0;
+ // recordar algo de las últimas clases antes de empezar
+ const an=LES.slice(Math.max(0,i-5),i).filter(l=>!l.bem&&sabe(l.id)).flatMap(l=>l.st.filter(x=>x.seq&&!x.hand&&x.staff!==0&&x.seq.trim().split(/\s+/).length<10));
+ if(i>5&&an.length){const x=rnd(an);BEM=false;say('Primero, recordamos algo que ya sabes.');await seq(x.i?[N(x.seq),N(x.i)]:[N(x.seq)],{bass:x.bass,met:x.met});if(run!==me)return;await say('¡Eso es!');if(run!==me)return;BEM=!!L.bem}
+ let veces=0,puesta=i<8||L.st.some(s=>s.pos);
  for(let k=0;k<L.st.length;k++){const s=L.st[k];clear();labels=true;prog(k/L.st.length);draw();let r=null;if(!puesta&&(s.seq||s.beat)&&!s.hand){puesta=true;const V=[N(s.seq||s.beat)];if(s.i)V.push(N(s.i));if(V.some(v=>v.some(n=>n.f))){const c=await colocar(V,V.map((_,q)=>q),{bass:s.bass});if(run!==me)return;err+=c.err;tot+=c.tot;clear();labels=true;draw()}}
   const v=(s.say||s.q)&&say(s.say||s.q);
   if(s.hand)hand(s.hand,s.left);
+  if(s.oye){await v;if(run!==me)return;await toca3(s.oye,me);if(run!==me)return}
   if(s.q){if(s.staff){SF=new Staff([N(s.staff)],{bass:s.bass,met:s.met});SF.i=-1;SF.draw()}r=await quiz(s)}
   else if(s.mem)r=await memo(N(s.mem),v);
   else if(s.any)r=await any(s.any);
-  else if(s.seq)r=await seq(s.i?[N(s.seq),N(s.i)]:[N(s.seq)],{bass:s.bass,staff:s.staff!==0&&!s.hand});
-  else if(s.pos)r=await colocar(s.pos.map(N),[0,1],{quiz:s.quiz});
+  else if(s.seq)r=await seq(s.i?[N(s.seq),N(s.i)]:[N(s.seq)],{bass:s.bass,met:s.met,staff:s.staff!==0&&!s.hand});
+  else if(s.pos)r=await colocar(s.pos.map(N),s.pos.map((_,q)=>q),{quiz:s.quiz});
   else if(s.read){labels=false;draws=S.dib2;r=await seq([N(s.read)],{hint:false,bass:s.bass});draws=true}
-  else if(s.beat){await v;if(run!==me)return;await press('¡Listo!');if(run!==me)return;hush();r=await beat([N(s.beat)],{bpm:60,met:s.met||4,bass:s.bass})}
+  else if(s.beat){await v;if(run!==me)return;await press('¡Listo!');if(run!==me)return;hush();r=await beat([N(s.beat)],{bpm:60,met:s.met||4,bass:s.bass});if(run!==me)return;const bien=r.err/r.tot<.4;await say(bien?'¡Muy bien! Ahora, un poquito más rápido.':'Otra vez, despacito.');if(run!==me)return;const r2=await beat([N(s.beat)],{bpm:bien?72:54,met:s.met||4,bass:s.bass});if(run!==me)return;r=r2.err<=r.err?r2:{err:(r.err+r2.err)/2,tot:r.tot}}
   else{if(s.staff){const V=s.i?[N(s.staff),N(s.i)]:[N(s.staff)];SF=new Staff(V,{names:s.names,bass:s.bass,met:s.met});SF.i=-1;SF.draw();if(s.names){const o={};V.flat().forEach(n=>o[n.m]={c:'hint'});kb(...span(V.flat()));mark(o)}}if(s.mk){const o={};s.mk.forEach(m=>o[m]={c:'hint'});kb(LO,HI);mark(o)}await press()}
-  if(run!==me)return;if(r&&!s.q&&!s.pos&&r.err/r.tot>.5&&veces<2){veces++;clear();say('Casi lo tienes. ¿Lo repetimos?');const o=await new Promise(z=>acts([['Repetir',()=>z(1),'r'],['Seguir',()=>z(0),'w']]));if(run!==me)return;$('acts').innerHTML='';if(o){k--;continue}}else veces=0;
+  if(run!==me)return;
+  // cada ejercicio se toca dos veces: con luces y sin ellas
+  if(r&&s.seq&&s.staff!==0&&r.err/r.tot<=.5){prog((k+.5)/L.st.length);const c=!!s.hand;clear();labels=true;await say(c?'Otra vez, mirando la partitura.':'Otra vez, ahora sin luces.');if(run!==me)return;const r2=await seq(s.i?[N(s.seq),N(s.i)]:[N(s.seq)],{bass:s.bass,met:s.met,hint:c,dedos:true});if(run!==me)return;r={err:r.err+r2.err,tot:r.tot+r2.tot}}
+  if(r&&!s.q&&!s.pos&&r.err/r.tot>.5&&veces<2){veces++;clear();say('Casi lo tienes. ¿Lo repetimos?');const o=await new Promise(z=>acts([['Repetir',()=>z(1),'r'],['Seguir',()=>z(0),'w']]));if(run!==me)return;$('acts').innerHTML='';if(o){k--;continue}}else veces=0;
   if(r){err+=r.err;tot+=r.tot;labels=true;mark({});await (k%3===1&&quien()?say(`¡Muy bien, ${S.name}!`,'@b'):say(BRAVO[k%4]));if(run!==me)return;await wait(.2,me)}}
- prog(1);fin(L.id,grade(err/(tot||1)),()=>lesson(i),(grade(err/(tot||1))<3?'Repítela para conseguir otra estrella. ':'¡Ya te la sabes! ')+(i<LES.length-1?'Después viene: '+LES[i+1].t:''),i<LES.length-1?antes(()=>lesson(i+1)):null)}
+ prog(1);if(!S.stars[L.id])S.clases[day()]=(S.clases[day()]||0)+1;const mu=S.clases[day()]>=2;fin(L.id,grade(err/(tot||1)),()=>lesson(i),(grade(err/(tot||1))<3?'Repítela para conseguir otra estrella. ':'¡Ya te la sabes! ')+(mu?'Hoy ya has hecho '+S.clases[day()]+' clases nuevas. ¡Mejor toca una canción y mañana seguimos! ':'')+(i<LES.length-1?'Después viene: '+LES[i+1].t:''),i<LES.length-1?antes(()=>lesson(i+1)):null)}
 let vel=1;const VE=[['Tortuga',.6],['Gato',.8],['Liebre',1]];
 const oidas=new Set;let mano=0;const MA=[['Mano derecha',[0]],['Mano izquierda',[1]],['Las dos manos',[0,1]]];
 function song(s){back='list:canciones';open(s.t);const V=s.i?[s.n,s.i]:[s.n];if(!s.i)mano=0;const again=()=>song(s),bp=()=>s.b*VE[vel][1],o=()=>({met:s.met,up:s.up,act:MA[mano][1],bpm:Math.round(bp())});
@@ -686,13 +825,14 @@ function song(s){back='list:canciones';open(s.t);const V=s.i?[s.n,s.i]:[s.n];if(
  ...((S.stars['s'+s.id]||0)>1?[['De memoria',()=>deMemoria(s,V,o(),again)]]:[]),
  ...(s.i?[[MA[mano][0],()=>{mano=(mano+1)%3;pinta()},'w']]:[]),
  ['Velocidad: '+VE[vel][0],()=>{vel=(vel+1)%3;pinta()},'w']]);[...$('acts').children].forEach(b=>{const r=b.textContent===rec();b.classList.toggle('r',r);b.classList.toggle('guia',r)})};pinta();say('Pulsa el botón rojo. Es tu siguiente paso.')}
-function quiz(s){return new Promise(r=>{let e=0;const me=run;acts(s.op.map((o,k)=>[o,()=>{if(run!==me)return;const b=$('acts').children[k];if(k===s.ok){b.classList.add('bien');$('acts').onclick=null;tone(72,.2,.3);setTimeout(()=>{if(run===me){$('acts').innerHTML='';r({err:e,tot:2})}},700)}else{e=1;b.classList.add('no');$('txt').textContent='Casi. '+s.q}},'op']))})}
+async function toca3(l,me){for(const m of l){tone(m,.6);await wait(.75,me)}}
+function quiz(s){return new Promise(r=>{let e=0;const me=run;acts([...s.op.map((o,k)=>[o,()=>{if(run!==me)return;const b=$('acts').children[k];if(k===s.ok){b.classList.add('bien');$('acts').onclick=null;tone(72,.2,.3);setTimeout(()=>{if(run===me){$('acts').innerHTML='';r({err:e,tot:2})}},700)}else{e=1;b.classList.add('no');$('txt').textContent='Casi. '+s.q;if(s.oye)toca3(s.oye,me)}},'op']),...(s.oye?[['Oír otra vez',()=>toca3(s.oye,me),'w']]:[])])})}
 // mirar, esconder y tocar de memoria
 async function memo(ns,v){const me=run;kb(...span(ns));SF=new Staff([ns],{});SF.i=-1;SF.draw();await v;await wait(1.5+ns.length*.7,me);SF=null;$('staff').hidden=true;await say('¡Ahora tú, de memoria!');if(run!==me)return null;return seq([ns],{staff:false,hint:false})}
 // ---------- repaso espaciado de notas: las que cuestan vuelven antes
 const hoyN=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5),CADA=[0,1,2,4,7,15];
 const sabe=id=>!!S.stars[id];
-function notas(){const p=[];if(sabe('c6'))p.push(60,62,64);if(sabe('c7'))p.push(65,67);if(sabe('c15'))p.push(69,71,72);if(sabe('c10'))p.push(48,53,55);if(sabe('n9')&&sabe('c10'))p.push(50,52);return p}
+function notas(){const p=[];if(sabe('c6'))p.push(60,62,64);if(sabe('c7'))p.push(65,67);if(sabe('c15'))p.push(69,71,72);if(sabe('c10'))p.push(48,53,55);if(sabe('p9'))p.push(50,52);if(sabe('p17'))p.push(74);return p}
 function apunta(m,ok){const a=S.nt[m]||[0,0],b=ok?Math.min(5,a[0]+1):0;S.nt[m]=[b,hoyN()+CADA[b]];save()}
 function elige(p,no){const h=hoyN(),q=p.filter(m=>m!==no).map(m=>{const a=S.nt[m]||[0,0];return[a[1]-h+a[0]*.5+Math.random()*1.5,m]}).sort((a,b)=>a[0]-b[0]);return(q[0]||[0,p[0]])[1]}
 async function leeUna(m,me){const b=m<60;kb(b?48:60,b?60:72);labels=false;SF=new Staff([[{m,d:1,f:0}]],{one:true,bass:b});const e=await guess(m,me);if(run===me)apunta(m,!e);return e}
@@ -810,16 +950,23 @@ async function comprobar(f,nueva){back='home';if(!solas)visto=new Set;solas=fals
 let solas=false;
 // ---------- mayores
 $('bPap').onclick=()=>{show('papas');const d=[];for(let i=6;i>=0;i--){const x=new Date();x.setDate(x.getDate()-i);d.push([Math.round((S.days[day(x)]||0)/60),['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'][x.getDay()]])}const mx=Math.max(10,...d.map(x=>x[0]));
- $('week').innerHTML=d.map(x=>`<div>${x[0]}<i style="height:${x[0]/mx*80}px"></i>${x[1]}</div>`).join('');$('oName').value=S.name;{const n=[48,50,52,53,55,60,62,64,65,67,69,71,72].filter(m=>S.nt[m]);$('nts').innerHTML=n.length?n.map(m=>{const b=S.nt[m][0];return`<span class="${b>3?'b':b>1?'a':''}">${nom(m)} ${m<60?'grave':m===72?'agudo':''}</span>`}).join(''):'Aparecerán aquí cuando repase o juegue a leer notas. En verde, las que ya se sabe.'}$('oVoz').checked=S.voz;$('oNom').checked=S.nom;$('oCol').checked=S.col;$('oBaj').checked=S.bajo;$('oSol').checked=S.solo;$('rAf').hidden=$('rCo').hidden=!CAL;$('calE').textContent=CAL?'Ajuste inicial: teclas guardadas':'Ajuste inicial: sin hacer';$('oSen').value=S.sen;$('inst').hidden=!!(navigator.standalone||matchMedia('(display-mode:standalone)').matches);$('bRes').textContent='Borrar estrellas y progreso';rs=0};
+ $('week').innerHTML=d.map(x=>`<div>${x[0]}<i style="height:${x[0]/mx*80}px"></i>${x[1]}</div>`).join('');$('oName').value=S.name;$('uL').innerHTML='';U.ids.forEach(u=>{const d=u===U.act?S:lee1(llave(u))||{},r=document.createElement('div'),t=document.createElement('span'),b=document.createElement('button');r.className='row';t.textContent=(d.name||'Pianista '+(u+1))+(u===U.act?' (ahora)':'');b.className='btn w';b.textContent='Quitar';let c=0;b.onclick=()=>{if(!c){c=1;b.textContent='¿Seguro? Se borra todo';return}borraU(u);$('bPap').onclick()};r.append(t);if(U.ids.length>1)r.append(b);$('uL').append(r)});if(U.ids.length<MAXU){const b=document.createElement('button');b.className='btn w';b.style.marginTop='12px';b.textContent='Añadir pianista';b.onclick=()=>{creando=true;pide1()};$('uL').append(b)}{const n=[48,50,52,53,55,60,62,64,65,67,69,71,72,74].filter(m=>S.nt[m]);$('nts').innerHTML=n.length?n.map(m=>{const b=S.nt[m][0];return`<span class="${b>3?'b':b>1?'a':''}">${nom(m)} ${m<60?'grave':m>71?'agudo':''}</span>`}).join(''):'Aparecerán aquí cuando repase o juegue a leer notas. En verde, las que ya se sabe.'}$('oVoz').checked=S.voz;$('oNom').checked=S.nom;$('oCol').checked=S.col;$('oBaj').checked=S.bajo;$('oSol').checked=S.solo;$('rAf').hidden=$('rCo').hidden=!CAL;$('calE').textContent=CAL?'Ajuste inicial: teclas guardadas':'Ajuste inicial: sin hacer';$('oSen').value=S.sen;$('inst').hidden=!!(navigator.standalone||matchMedia('(display-mode:standalone)').matches);$('bRes').textContent='Borrar el progreso de '+(S.name||'este pianista');rs=0};
 let rs=0;$('oName').oninput=e=>{S.name=e.target.value.trim();save();salud=0};for(const[i,k]of[['oVoz','voz'],['oNom','nom'],['oCol','col'],['oBaj','bajo'],['oSol','solo']])$(i).onchange=e=>{S[k]=e.target.checked;save()};$('oSen').oninput=e=>{S.sen=+e.target.value;save()};
-$('bRes').onclick=()=>{if(!rs){rs=1;$('bRes').textContent='¿Seguro? Pulsa otra vez para borrar';return}S.stars={};S.days={};save();$('bPap').onclick();$('bRes').textContent='Borrado'};
+$('bRes').onclick=()=>{if(!rs){rs=1;$('bRes').textContent='¿Seguro? Pulsa otra vez para borrar';return}{const{name,voz,nom,col,sen,mic,solo,bajo}=S;S=Object.assign(NUEVO(),{name,voz,nom,col,sen,mic,solo,bajo,pre:1})}save();$('bPap').onclick();$('bRes').textContent='Borrado'};
 $('bCo').onclick=()=>{audio();comprobar(()=>show('home'))};
 $('bAf').onclick=()=>{audio();calibrar(()=>show('home'),true)};
 $('bCal').onclick=()=>{audio();calibrar(()=>show('home'))};
 $('bTst').onclick=async()=>{const p=S.mic;if(await micStart()){S.mic=p||true;save();$('tst').textContent='Toca una tecla del piano…';onHear=m=>{$('tst').textContent='He oído: '+nom(m)}}else $('tst').textContent=$('heard').textContent};
 setInterval(()=>{if(!$('play').hidden&&!document.hidden&&idle<60){idle+=5;const k=day();S.days[k]=(S.days[k]||0)+5;save()}},5000);
-home();if(!S.name&&!S.pre)$('pre').hidden=false;const cierra=()=>{S.pre=1;save();$('pre').hidden=true;home()};$('preX').onclick=cierra;$('pre').onsubmit=e=>{e.preventDefault();S.name=$('preN').value.trim();audio();cierra();if(quien()){salud=1;speak('@h')}};
-window.__t={frases(){const F=new Set([...BRAVO,'¿La repetimos? Así consigues otra estrella.','¡Tres estrellas! Ya te la sabes.','¡Bien hecho!','¡Fantástico!','¿Qué quieres hacer?','¿Qué nota es?','Clave de Fa. ¿Qué nota es?']);for(const l of LES)for(const s of l.st)(s.say||s.q)&&F.add(s.say||s.q);for(const m of[60,62,64,65,67,69,71])F.add('Busca el '+nom(m)+'.');
+const pide1=()=>{$('preN').value='';$('pre').hidden=false},esc=t=>t.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');let creando=false;
+function quienes(){hush();$('us').innerHTML=U.ids.map(u=>{const d=u===U.act?S:lee1(llave(u))||{},n=Object.values(d.stars||{}).reduce((a,b)=>a+b,0);return`<button data-u="${u}">${ave(u)}<span>${esc(d.name||'Pianista '+(u+1))}</span><small>${STAR(1)}${n}</small></button>`}).join('')+(U.ids.length<MAXU?'<button class="mas" data-u="n"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 12v36M12 30h36" stroke="currentColor" stroke-width="8" stroke-linecap="round"/></svg><span>Añadir pianista</span></button>':'');$('quienes').hidden=false}
+$('us').onclick=e=>{const b=e.target.closest('[data-u]');if(!b)return;audio();if(b.dataset.u==='n'){creando=true;$('quienes').hidden=true;pide1();return}cambia(+b.dataset.u);$('quienes').hidden=true;show('home');if(quien()){salud=1;speak('@h')}};
+$('uBtn').onclick=quienes;
+const cierra=()=>{$('pre').hidden=true;show('home')};
+$('preX').onclick=()=>{if(creando){creando=false;$('pre').hidden=true;quienes();return}S.pre=1;save();cierra()};
+$('pre').onsubmit=e=>{e.preventDefault();audio();if(creando){creando=false;nuevoU()}S.name=$('preN').value.trim();S.pre=1;save();cierra();if(quien()){salud=1;speak('@h')}};
+home();if(U.ids.length>1)quienes();else if(!S.name&&!S.pre)pide1();
+window.__t={frases(){const F=new Set([...BRAVO,'Primero, recordamos algo que ya sabes.','Otra vez, mirando la partitura.','Otra vez, ahora sin luces.','¡Muy bien! Ahora, un poquito más rápido.','Otra vez, despacito.','¿La repetimos? Así consigues otra estrella.','¡Tres estrellas! Ya te la sabes.','¡Bien hecho!','¡Fantástico!','¿Qué quieres hacer?','¿Qué nota es?','Clave de Fa. ¿Qué nota es?']);for(const l of LES)for(const s of l.st)(s.say||s.q)&&F.add(s.say||s.q);for(const m of[60,62,64,65,67,69,71])F.add('Busca el '+nom(m)+'.');
  for(let f=1;f<6;f++)for(const L of[0,1])F.add(fraseMano({f,m:60},L,1));const V=(n,L)=>n&&F.add(fraseMano(n,L));for(const s of SONGS){V(s.n.find(n=>n.f),0);s.i&&V(s.i.find(n=>n.f),1)}for(const l of LES){for(const s of l.st)s.pos&&s.pos.forEach((p,k)=>V(N(p)[0],k));const s=l.st.find(s=>(s.seq||s.beat)&&!s.hand);if(s){V(N(s.seq||s.beat).find(n=>n.f),s.bass?1:0);s.i&&V(N(s.i).find(n=>n.f),1)}}return[...F]},decide,vec,revisa,get CAL(){return CAL},get mic(){return{floor,nivel,g:gate(),st:ac?.state}},yin,Ear,chord,evs,SONGS,hit,get S(){return S}};
 }
 </script>
