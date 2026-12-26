@@ -1,4 +1,4 @@
-const C='mipiano-v10',F=['./','index.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
+const C='mipiano-v11',F=['./','index.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
 const VOZ=287;
 const fill=()=>caches.open(C).then(c=>c.addAll(F).then(()=>c.addAll(Array.from({length:VOZ},(_,i)=>'voz/'+i+'.mp3')).catch(()=>{})));
 self.addEventListener('install',e=>e.waitUntil(fill().then(()=>self.skipWaiting())));
